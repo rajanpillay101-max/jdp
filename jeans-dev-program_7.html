@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JDP — Jeans Development Program | My Thing Is Jeans</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap');
+:root{
+  --lime:#A4CA39;--lime-dark:#8aaa2e;--lime-light:#d4e89a;
+  --brown:#6A3D2A;--denim:#1a2744;--denim-mid:#253559;--denim-light:#3a4e78;
+  --white:#fff;--off:#f7f8fa;
+  --g100:#f0f1f4;--g200:#e2e4ea;--g400:#9499a8;--g600:#565c70;--g800:#2a2d38;
+  --danger:#e03e3e;--warn:#f59e0b;--ok:#22c55e;--info:#3b82f6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--off);color:var(--g800);}
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh;overflow:hidden;}
+/* ── SIDEBAR ── */
+.sidebar{width:230px;min-width:230px;background:var(--denim);color:#fff;display:flex;flex-direction:column;overflow:hidden;}
+.sb-logo{padding:18px 18px 14px;border-bottom:1px solid var(--denim-mid);}
+.sb-brand{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--lime);text-transform:uppercase;}
+.sb-app{font-size:17px;font-weight:700;color:#fff;margin-top:2px;}
+.sb-tag{font-size:10px;color:var(--g400);margin-top:1px;}
+.sb-nav{flex:1;padding:10px 0;overflow-y:auto;}
+.sb-section{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--g400);text-transform:uppercase;padding:12px 18px 5px;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 18px;cursor:pointer;font-size:13px;color:var(--g400);border-left:3px solid transparent;transition:all .15s;}
+.sb-item:hover{color:#fff;background:var(--denim-mid);}
+.sb-item.active{color:#fff;background:var(--denim-mid);border-left-color:var(--lime);}
+.sb-item .ic{font-size:15px;width:18px;text-align:center;}
+.sb-badge{margin-left:auto;background:var(--lime);color:var(--denim);font-size:10px;font-weight:700;border-radius:10px;padding:1px 6px;min-width:18px;text-align:center;}
+.sb-foot{padding:14px 18px;border-top:1px solid var(--denim-mid);}
+.sb-user{display:flex;align-items:center;gap:9px;}
+.sb-avatar{width:28px;height:28px;border-radius:50%;background:var(--brown);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.sb-uname{font-size:12px;font-weight:600;color:#fff;}
+.sb-urole{font-size:10px;color:var(--g400);}
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{background:#fff;border-bottom:1px solid var(--g200);padding:10px 24px;display:flex;align-items:center;gap:10px;min-height:56px;}
+.topbar-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;flex:1;}
+.search-box{display:flex;align-items:center;gap:7px;background:var(--g100);border-radius:6px;padding:7px 11px;border:1.5px solid transparent;transition:all .15s;}
+.search-box:focus-within{border-color:var(--lime);background:#fff;}
+.search-box input{border:none;background:transparent;outline:none;font-size:13px;color:var(--g800);width:170px;font-family:inherit;}
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all .15s;}
+.btn-primary{background:var(--lime);color:var(--denim);}
+.btn-primary:hover{background:var(--lime-dark);}
+.btn-outline{background:transparent;color:var(--g600);border:1.5px solid var(--g200);}
+.btn-outline:hover{border-color:var(--lime);color:var(--denim);}
+.btn-sm{padding:4px 10px;font-size:12px;}
+.btn-ghost{background:transparent;color:var(--g400);border:none;font-size:12px;cursor:pointer;}
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:22px 24px;}
+.view{display:none;}.view.active{display:block;}
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:#fff;border-radius:10px;padding:16px 18px;border:1px solid var(--g200);}
+.stat-lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--denim);margin:3px 0 2px;display:flex;align-items:center;gap:8px;}
+.stat-pip{width:4px;border-radius:2px;align-self:stretch;}
+.stat-sub{font-size:11px;color:var(--g400);}
+/* ── CUSTOMER BLOCK ── */
+.cust-block{background:#fff;border-radius:12px;border:1px solid var(--g200);margin-bottom:22px;overflow:hidden;}
+.cust-block-hdr{background:var(--denim);padding:14px 20px;display:flex;align-items:center;gap:14px;}
+.cust-logo{width:42px;height:42px;border-radius:9px;background:var(--denim-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.cust-hdr-info{flex:1;}
+.cust-hdr-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:#fff;}
+.cust-hdr-sub{font-size:11px;color:var(--lime);margin-top:1px;}
+.cust-stats{display:flex;gap:18px;}
+.cst{text-align:center;}
+.cst-val{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--lime);}
+.cst-lbl{font-size:10px;color:var(--g400);text-transform:uppercase;letter-spacing:.05em;}
+.cust-block-body{padding:14px 20px;}
+.buyer-section{margin-bottom:18px;}
+.buyer-section:last-child{margin-bottom:0;}
+.buyer-head{display:flex;align-items:center;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--g100);margin-bottom:9px;}
+.b-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.b-name{font-size:13px;font-weight:600;color:var(--denim);}
+.b-role{font-size:11px;color:var(--g400);}
+.b-links{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
+.b-link{font-size:11px;color:var(--denim);text-decoration:none;font-weight:600;background:rgba(164,202,57,.1);border-radius:10px;padding:2px 8px;}
+.b-link:hover{background:rgba(164,202,57,.25);}
+/* ── STYLE MINI ROWS ── */
+.style-mini-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--off);border-radius:7px;margin-bottom:5px;cursor:pointer;border:1px solid var(--g100);transition:all .15s;}
+.style-mini-row:hover{background:var(--g100);border-color:var(--lime);}
+.smi-no{font-size:10px;font-weight:700;color:var(--lime-dark);text-transform:uppercase;width:88px;flex-shrink:0;}
+.smi-name{flex:1;font-size:13px;font-weight:600;color:var(--denim);}
+.smi-meta{font-size:10px;color:var(--g400);font-weight:400;}
+.smi-pip{display:flex;gap:2px;width:110px;flex-shrink:0;}
+.pip-seg{height:4px;border-radius:2px;background:var(--g200);flex:1;}
+.pip-seg.done{background:var(--lime);}
+.pip-seg.active{background:var(--warn);}
+.pip-seg.overdue{background:var(--danger);}
+.smi-pct{font-size:10px;color:var(--g400);width:30px;text-align:right;flex-shrink:0;}
+/* ── STATUS BADGES ── */
+.sbadge{padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.sb-active{background:var(--lime);color:var(--denim);}
+.sb-pending{background:var(--warn);color:#fff;}
+.sb-approved{background:var(--ok);color:#fff;}
+.sb-hold{background:var(--g400);color:#fff;}
+/* ── STYLE CARDS ── */
+.styles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+.style-card{background:#fff;border-radius:12px;border:1px solid var(--g200);overflow:hidden;cursor:pointer;transition:box-shadow .2s,transform .2s;}
+.style-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.1);transform:translateY(-2px);}
+.sc-img{height:175px;background:linear-gradient(135deg,var(--denim),var(--denim-light));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.sc-img img{width:100%;height:100%;object-fit:cover;}
+.sc-img .sbadge{position:absolute;top:9px;right:9px;}
+.sc-body{padding:14px;}
+.sc-no{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--lime-dark);text-transform:uppercase;}
+.sc-name{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--denim);margin:2px 0 3px;}
+.sc-cust{font-size:12px;color:var(--g600);}
+.sc-buyer{font-size:11px;color:var(--g400);margin-top:1px;}
+.sc-pip{display:flex;gap:2px;margin:9px 0 6px;}
+.sc-pip .pip-seg{height:5px;}
+.sc-meta{display:flex;gap:10px;font-size:11px;color:var(--g400);}
+/* ── FILTERS ── */
+.filter-bar{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+.chip{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--g200);background:#fff;color:var(--g600);transition:all .15s;}
+.chip:hover{border-color:var(--lime);color:var(--denim);}
+.chip.active{background:var(--denim);border-color:var(--denim);color:#fff;}
+/* ── SECTION HEADER ── */
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;}
+/* ── DETAIL ── */
+.detail-back{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g400);cursor:pointer;margin-bottom:18px;}
+.detail-back:hover{color:var(--denim);}
+.detail-hdr{background:#fff;border-radius:12px;border:1px solid var(--g200);padding:22px;margin-bottom:18px;}
+.detail-hdr-top{display:flex;gap:22px;align-items:flex-start;}
+.detail-img{width:195px;min-width:195px;height:235px;background:linear-gradient(135deg,var(--denim),var(--denim-light));border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:pointer;}
+.detail-img img{width:100%;height:100%;object-fit:cover;}
+.img-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;color:#fff;font-size:12px;gap:5px;}
+.detail-img:hover .img-overlay{opacity:1;}
+.detail-info{flex:1;}
+.d-no{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--lime-dark);text-transform:uppercase;}
+.d-name{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--denim);margin:3px 0 7px;}
+.buyer-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(164,202,57,.1);border:1px solid rgba(164,202,57,.3);border-radius:8px;padding:7px 12px;margin-top:8px;}
+.bb-name{font-size:13px;font-weight:600;color:var(--denim);}
+.bb-role{font-size:11px;color:var(--g400);}
+.bb-link{font-size:11px;color:var(--denim);text-decoration:none;font-weight:600;margin-left:5px;}
+.d-meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+.d-meta-item label{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);display:block;}
+.d-meta-item span{font-size:13px;color:var(--g800);font-weight:500;}
+.prog-wrap{display:flex;align-items:center;gap:8px;margin-top:12px;}
+.prog-outer{flex:1;height:6px;border-radius:3px;background:var(--g200);}
+.prog-inner{height:100%;border-radius:3px;background:var(--lime);transition:width .4s;}
+.prog-pct{font-size:12px;font-weight:600;color:var(--denim);}
+/* ── TABS ── */
+.tabs{display:flex;border-bottom:2px solid var(--g200);margin-bottom:18px;overflow-x:auto;}
+.tab{padding:9px 15px;font-size:13px;font-weight:600;color:var(--g400);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .15s;}
+.tab:hover{color:var(--denim);}
+.tab.active{color:var(--denim);border-bottom-color:var(--lime);}
+.tab-pane{display:none;}.tab-pane.active{display:block;}
+/* ── SPECS ── */
+.spec-box{background:#fff;border-radius:10px;border:1px solid var(--g200);padding:18px;margin-bottom:14px;}
+.spec-box h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin-bottom:12px;}
+.spec-row{display:grid;grid-template-columns:185px 1fr;gap:14px;padding:7px 0;border-bottom:1px solid var(--g100);font-size:13px;align-items:center;}
+.spec-row:last-child{border-bottom:none;}
+.spec-key{color:var(--g600);font-weight:500;}
+.spec-val-input{border:1.5px solid var(--g200);border-radius:5px;padding:4px 8px;font-size:13px;font-family:inherit;width:100%;outline:none;}
+.spec-val-input:focus{border-color:var(--lime);}
+/* ── MILESTONES ── */
+.ms-row{background:#fff;border-radius:9px;border:1px solid var(--g200);padding:12px 18px;margin-bottom:8px;display:flex;align-items:center;gap:14px;}
+.ms-dot{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ms-dot.done{background:rgba(164,202,57,.15);}.ms-dot.active{background:rgba(245,158,11,.15);}
+.ms-dot.upcoming{background:var(--g100);}.ms-dot.overdue{background:rgba(224,62,62,.15);}
+.ms-info{flex:1;}.ms-stage{font-size:13px;font-weight:600;color:var(--denim);}
+.ms-sub{font-size:11px;color:var(--g400);margin-top:2px;}
+.ms-right{text-align:right;}
+.ms-date{font-size:12px;color:var(--g600);font-weight:500;}
+.status-tag{padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;display:inline-block;margin-top:3px;}
+.st-done{background:rgba(34,197,94,.12);color:#16a34a;}.st-active{background:rgba(245,158,11,.12);color:#b45309;}
+.st-overdue{background:rgba(224,62,62,.12);color:var(--danger);}.st-upcoming{background:var(--g100);color:var(--g400);}
+/* ── SAMPLES TABLE ── */
+.data-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--g200);font-size:13px;}
+.data-table th{background:var(--denim);color:#fff;padding:10px 14px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.data-table td{padding:10px 14px;border-bottom:1px solid var(--g100);vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:var(--off);}
+/* ── TRIMS / WASH ── */
+.trims-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;}
+.trim-card{background:#fff;border:1px solid var(--g200);border-radius:9px;padding:13px;text-align:center;}
+.trim-icon{font-size:26px;margin-bottom:7px;}
+.trim-name{font-size:12px;font-weight:600;color:var(--denim);}
+.trim-detail{font-size:11px;color:var(--g400);margin-top:2px;}
+.wash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;}
+.wash-card{background:#fff;border:1px solid var(--g200);border-radius:9px;overflow:hidden;}
+.wash-swatch{height:70px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:700;}
+.wash-info{padding:11px;}
+.wash-name{font-size:13px;font-weight:600;color:var(--denim);}
+.wash-code{font-size:10px;color:var(--g400);margin-top:2px;}
+/* ── GALLERY ── */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px;}
+.gal-item{aspect-ratio:1;border-radius:8px;background:var(--g100);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:pointer;border:1.5px dashed var(--g200);}
+.gal-item img{width:100%;height:100%;object-fit:cover;}
+.gal-add{flex-direction:column;gap:5px;font-size:12px;color:var(--g400);}
+.gal-add:hover{border-color:var(--lime);color:var(--lime-dark);}
+.gal-label{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:3px 7px;}
+/* ── CUSTOMERS PAGE ── */
+.cust-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;}
+.cust-card{background:#fff;border-radius:12px;border:1px solid var(--g200);overflow:hidden;}
+.cc-hdr{background:var(--denim);padding:18px;display:flex;align-items:center;gap:12px;}
+.cc-logo{width:48px;height:48px;border-radius:10px;background:var(--denim-light);display:flex;align-items:center;justify-content:center;font-size:24px;}
+.cc-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:#fff;}
+.cc-type{font-size:11px;color:var(--g400);margin-top:1px;}
+.cc-stats{display:flex;padding:12px 18px;gap:18px;border-bottom:1px solid var(--g100);}
+.ccs{text-align:center;flex:1;}
+.ccs-val{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--denim);}
+.ccs-lbl{font-size:10px;color:var(--g400);text-transform:uppercase;}
+.cc-info{padding:12px 18px;}
+.cc-info-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--g600);margin-bottom:5px;}
+.cc-info-row a{color:var(--denim);text-decoration:none;font-weight:500;}
+.cc-info-row a:hover{color:var(--lime-dark);}
+.cc-buyers{padding:0 18px 14px;}
+.cc-buyers-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin-bottom:8px;padding-top:12px;border-top:1px solid var(--g100);}
+.buyer-pill{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--off);border-radius:8px;margin-bottom:7px;border:1px solid var(--g100);}
+.bp-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.bp-name{font-size:13px;font-weight:600;color:var(--denim);}
+.bp-role{font-size:11px;color:var(--g400);}
+.bp-chips{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;}
+.bp-chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--g600);background:#fff;border:1px solid var(--g200);border-radius:11px;padding:2px 8px;text-decoration:none;}
+.bp-chip:hover{border-color:var(--lime);color:var(--denim);}
+.cc-foot{padding:10px 18px;border-top:1px solid var(--g100);display:flex;gap:8px;}
+/* ── ENQUIRIES ── */
+.enq-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.enq-stat{background:#fff;border-radius:8px;border:1px solid var(--g200);padding:12px 15px;}
+.enq-stat-val{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--denim);}
+.enq-stat-lbl{font-size:11px;color:var(--g400);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
+.enq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:15px;}
+.enq-card{background:#fff;border-radius:11px;border:1px solid var(--g200);overflow:hidden;cursor:pointer;transition:box-shadow .15s;}
+.enq-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.enq-card-hdr{padding:12px 15px;border-bottom:1px solid var(--g100);display:flex;align-items:flex-start;gap:9px;}
+.enq-prio{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.enq-prio.high{background:var(--danger);}.enq-prio.medium{background:var(--warn);}.enq-prio.low{background:var(--ok);}
+.enq-ref{font-size:10px;font-weight:700;letter-spacing:.07em;color:var(--lime-dark);text-transform:uppercase;}
+.enq-subject{font-size:13px;font-weight:700;color:var(--denim);margin-top:1px;}
+.enq-status-tag{padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;margin-left:auto;flex-shrink:0;}
+.est-new{background:rgba(59,130,246,.12);color:#2563eb;}
+.est-open{background:rgba(245,158,11,.12);color:#b45309;}
+.est-pending{background:rgba(164,202,57,.15);color:var(--lime-dark);}
+.est-closed{background:var(--g100);color:var(--g400);}
+.enq-card-body{padding:12px 15px;}
+.enq-meta{font-size:12px;color:var(--g600);margin-bottom:5px;}
+.enq-desc{font-size:12px;color:var(--g800);line-height:1.5;border-left:3px solid var(--g200);padding-left:9px;margin-top:8px;}
+.enq-card-foot{padding:9px 15px;border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between;}
+/* ── BUYERS DB ── */
+.bdb-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--g200);font-size:13px;}
+.bdb-table th{background:var(--denim);color:#fff;padding:10px 14px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.bdb-table td{padding:10px 14px;border-bottom:1px solid var(--g100);vertical-align:middle;}
+.bdb-table tr:last-child td{border-bottom:none;}
+.bdb-table tr:hover td{background:var(--off);}
+.bdb-av{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;}
+.bdb-link{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid var(--g200);color:var(--g600);text-decoration:none;margin-right:3px;margin-bottom:3px;}
+.bdb-link:hover{border-color:var(--lime);color:var(--denim);}
+/* ── TECH PACK ── */
+.tp-zone{border:2.5px dashed var(--g200);border-radius:13px;padding:44px 20px;text-align:center;cursor:pointer;transition:all .2s;background:#fff;}
+.tp-zone:hover,.tp-zone.over{border-color:var(--lime);background:rgba(164,202,57,.04);}
+.tp-spinner{width:44px;height:44px;border:4px solid var(--g200);border-top-color:var(--lime);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.tp-result{background:#fff;border-radius:11px;border:1px solid var(--g200);overflow:hidden;margin-bottom:14px;}
+.tp-result-hdr{background:var(--denim);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;}
+.tp-result-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+.tp-result-body{padding:16px 18px;}
+.tp-field-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px;}
+.tp-field{padding:9px 11px;background:var(--off);border-radius:7px;border:1px solid var(--g100);}
+.tp-field-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g400);margin-bottom:3px;}
+.tp-field-input{width:100%;border:1.5px solid var(--g200);border-radius:5px;padding:5px 8px;font-size:13px;font-family:inherit;outline:none;background:#fff;margin-top:3px;}
+.tp-field-input:focus{border-color:var(--lime);}
+.tp-spec-row{display:grid;grid-template-columns:175px 1fr;gap:9px;align-items:center;padding:5px 0;border-bottom:1px solid var(--g100);font-size:12px;}
+.tp-spec-row:last-child{border-bottom:none;}
+.tp-spec-key{color:var(--g600);font-weight:500;}
+.conf{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:7px;margin-left:5px;}
+.conf-h{background:rgba(34,197,94,.12);color:#16a34a;}.conf-m{background:rgba(245,158,11,.12);color:#b45309;}.conf-l{background:rgba(224,62,62,.12);color:var(--danger);}
+/* ── PHOTO ANALYSIS ── */
+.pa-zone{border:2.5px dashed var(--g200);border-radius:13px;padding:42px 20px;text-align:center;cursor:pointer;transition:all .2s;background:#fff;}
+.pa-zone:hover,.pa-zone.over{border-color:var(--lime);background:rgba(164,202,57,.04);}
+.pa-sec{background:#fff;border-radius:11px;border:1px solid var(--g200);margin-bottom:14px;overflow:hidden;}
+.pa-sec-hdr{background:var(--denim);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;}
+.pa-sec-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+.pa-sec-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(164,202,57,.2);color:var(--lime);}
+.pa-sec-body{padding:16px 18px;}
+.pa-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px;}
+.pa-di{background:var(--off);border-radius:7px;padding:9px 11px;border:1px solid var(--g100);}
+.pa-di-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g400);margin-bottom:2px;}
+.pa-di-val{font-size:13px;font-weight:600;color:var(--denim);}
+.pa-spec-table{width:100%;border-collapse:collapse;font-size:12px;}
+.pa-spec-table td{padding:6px 0;border-bottom:1px solid var(--g100);}
+.pa-spec-table td:first-child{color:var(--g600);font-weight:500;width:190px;}
+.pa-spec-table tr:last-child td{border-bottom:none;}
+.pa-wash-row{display:flex;gap:11px;padding:11px;background:var(--off);border-radius:8px;margin-bottom:7px;border:1px solid var(--g100);}
+.pa-swatch{width:44px;height:44px;border-radius:7px;flex-shrink:0;}
+.pa-trim-row{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--g100);font-size:13px;}
+.pa-trim-row:last-child{border-bottom:none;}
+.pa-trim-ic{font-size:20px;width:28px;text-align:center;flex-shrink:0;}
+.pa-action-bar{background:rgba(164,202,57,.08);border:1px solid rgba(164,202,57,.3);border-radius:11px;padding:18px;margin-top:18px;}
+.pa-size-table{width:100%;border-collapse:collapse;font-size:12px;overflow-x:auto;display:block;}
+.pa-size-table th{background:var(--denim);color:#fff;padding:7px 10px;text-align:center;font-size:11px;}
+.pa-size-table th:first-child{text-align:left;}
+.pa-size-table td{padding:6px 10px;border-bottom:1px solid var(--g100);text-align:center;}
+.pa-size-table td:first-child{text-align:left;font-weight:500;color:var(--g600);background:var(--off);}
+.pa-size-match{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.pa-matched{background:rgba(34,197,94,.12);color:#16a34a;}
+.pa-suggested{background:rgba(245,158,11,.12);color:#b45309;}
+.pa-ctx-bar{background:#fff;border-radius:10px;border:1px solid var(--g200);padding:14px 18px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;}
+.pa-field{display:flex;flex-direction:column;gap:4px;min-width:160px;}
+.pa-field label{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);}
+.pa-field select{padding:7px 10px;border:1.5px solid var(--g200);border-radius:6px;font-size:13px;font-family:inherit;outline:none;}
+.pa-field select:focus{border-color:var(--lime);}
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:13px;width:560px;max-width:96vw;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.modal-wide{width:660px;}
+.modal-hdr{padding:18px 22px 14px;border-bottom:1px solid var(--g200);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1;border-radius:13px 13px 0 0;}
+.modal-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;}
+.modal-close{font-size:18px;cursor:pointer;color:var(--g400);border:none;background:none;line-height:1;}
+.modal-body{padding:22px;}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--g200);display:flex;justify-content:flex-end;gap:9px;}
+/* ── FORM ── */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-row.one{grid-template-columns:1fr;}
+.form-row.three{grid-template-columns:1fr 1fr 1fr;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g600);}
+.fg input,.fg select,.fg textarea{padding:8px 11px;border-radius:6px;border:1.5px solid var(--g200);font-size:13px;color:var(--g800);background:#fff;outline:none;font-family:inherit;transition:border-color .15s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--lime);}
+.fg textarea{resize:vertical;min-height:68px;}
+.form-divider{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);padding:7px 0 11px;border-top:1px solid var(--g100);margin-top:2px;}
+/* ── MISC ── */
+.alert{padding:9px 13px;border-radius:7px;font-size:12px;margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.alert-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#92400e;}
+.empty{text-align:center;padding:56px 20px;color:var(--g400);}
+.empty .ei{font-size:44px;margin-bottom:11px;}
+.empty h3{font-size:15px;color:var(--g600);margin-bottom:5px;}
+.info-chip{display:inline-block;font-size:11px;background:rgba(164,202,57,.12);color:var(--lime-dark);border-radius:10px;padding:2px 8px;font-weight:600;}
+.notes-ta{width:100%;padding:10px;border:1.5px solid var(--g200);border-radius:6px;font-size:13px;font-family:inherit;min-height:140px;outline:none;resize:vertical;}
+.notes-ta:focus{border-color:var(--lime);}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--denim);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.chem-tag{display:inline-block;background:rgba(59,130,246,.1);color:#2563eb;border:1px solid rgba(59,130,246,.2);border-radius:11px;padding:3px 9px;font-size:11px;font-weight:600;margin:3px;}
+.cost-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--g100);font-size:13px;}
+.cost-row:last-child{border-bottom:none;}
+.cost-row-total{padding:8px 0;margin-top:4px;border-bottom:none;}
+.cost-lbl{color:var(--g600);font-weight:500;flex:1;}
+.cost-inp{width:110px;border:1.5px solid var(--g200);border-radius:5px;padding:4px 8px;font-size:13px;font-family:inherit;outline:none;text-align:right;}
+.cost-inp:focus{border-color:var(--lime);}
+.cost-val{font-weight:700;color:var(--denim);min-width:80px;text-align:right;}
+@media print{
+  .sidebar,.topbar,.tabs,.detail-back,.btn,.modal-overlay{display:none!important;}
+  .main{overflow:visible!important;}
+  .content{overflow:visible!important;padding:0!important;}
+  .view{display:none!important;}
+  #view-detail{display:block!important;}
+  .tab-pane{display:none!important;}
+  #tab-cost{display:block!important;}
+  body{background:#fff!important;}
+  .detail-hdr{break-inside:avoid;}
+  .spec-box{break-inside:avoid;border:1px solid #ddd!important;margin-bottom:12px!important;}
+  #cost-summary-bar{background:#1a2744!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+
+</head>
+<body>
+<div class="app">
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-brand">My Thing Is Jeans</div>
+    <div class="sb-app">JDP</div>
+    <div class="sb-tag">Jeans Development Program</div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section">Main</div>
+    <div class="sb-item" data-view="dashboard" onclick="nav('dashboard')"><span class="ic">📊</span>Dashboard</div>
+    <div class="sb-item" data-view="styles" onclick="nav('styles')"><span class="ic">👖</span>All Styles<span class="sb-badge" id="bdg-styles">0</span></div>
+    <div class="sb-section">Customers</div>
+    <div class="sb-item" data-view="customers" onclick="nav('customers')"><span class="ic">🏢</span>Customers &amp; Buyers<span class="sb-badge" id="bdg-custs">0</span></div>
+    <div class="sb-section">Tracking</div>
+    <div class="sb-item" data-view="critpath" onclick="nav('critpath')"><span class="ic">📅</span>Critical Path</div>
+    <div class="sb-item" data-view="samples" onclick="nav('samples')"><span class="ic">🧪</span>Sample Log</div>
+    <div class="sb-item" data-view="trims" onclick="nav('trims')"><span class="ic">🔩</span>Trims Library</div>
+    <div class="sb-section">Enquiries</div>
+    <div class="sb-item" data-view="enquiries" onclick="nav('enquiries')"><span class="ic">📩</span>All Enquiries<span class="sb-badge" id="bdg-enq">0</span></div>
+    <div class="sb-item" data-view="new-enq" onclick="nav('new-enq')"><span class="ic">✏️</span>New Enquiry</div>
+    <div class="sb-section">Tools</div>
+    <div class="sb-item" data-view="buyers-db" onclick="nav('buyers-db')"><span class="ic">👥</span>Buyers Database<span class="sb-badge" id="bdg-buyers">0</span></div>
+    <div class="sb-item" data-view="techpack" onclick="nav('techpack')"><span class="ic">📄</span>Tech Pack Upload</div>
+    <div class="sb-item" data-view="photo" onclick="nav('photo')"><span class="ic">📸</span>Photo Analysis</div>
+    <div class="sb-item" data-view="settings" onclick="nav('settings')"><span class="ic">⚙️</span>Google Sheets Setup<span class="sb-badge" id="bdg-gs" style="background:var(--g400);">OFF</span></div>
+  </div>
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="sb-avatar">RP</div>
+      <div><div class="sb-uname">Rajan P</div><div class="sb-urole">General Manager</div></div>
+    </div>
+  </div>
+</nav>
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div id="gs-status-chip" style="display:none;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;cursor:pointer;" onclick="nav('settings')"></div>
+    <div class="search-box"><span>🔍</span><input type="text" id="global-search" placeholder="Search styles, customers…" oninput="onSearch(this.value)"></div>
+    <button class="btn btn-outline" title="Load data from JSON file" onclick="document.getElementById('json-load-inp').click()" style="gap:5px;">📂 Load Data</button>
+    <input type="file" id="json-load-inp" accept=".json" style="display:none" onchange="jsonLoad(event)">
+    <button class="btn btn-outline" title="Save all data to JSON file" onclick="jsonSave()" style="gap:5px;">💾 Save Data</button>
+    <button class="btn btn-outline" onclick="prepCustomerModal();openModal('modal-customer')">＋ Customer</button>
+    <button class="btn btn-outline" id="btn-new-enq" style="display:none" onclick="prepEnqModal();openModal('modal-enq')">📩 New Enquiry</button>
+    <button class="btn btn-primary" onclick="prepStyleModal();openModal('modal-style')">＋ New Style</button>
+  </div>
+  <div class="content">
+    <!-- DASHBOARD -->
+    <div class="view" id="view-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-lbl">Active Developments</div><div class="stat-val"><div class="stat-pip" style="background:var(--lime)"></div><span id="s-active">0</span></div><div class="stat-sub">Currently in progress</div></div>
+        <div class="stat-card"><div class="stat-lbl">Pending Approval</div><div class="stat-val"><div class="stat-pip" style="background:var(--warn)"></div><span id="s-pending">0</span></div><div class="stat-sub">Awaiting sign-off</div></div>
+        <div class="stat-card"><div class="stat-lbl">Overdue Milestones</div><div class="stat-val"><div class="stat-pip" style="background:var(--danger)"></div><span id="s-overdue">0</span></div><div class="stat-sub">Require action</div></div>
+        <div class="stat-card"><div class="stat-lbl">Approved This Season</div><div class="stat-val"><div class="stat-pip" style="background:var(--info)"></div><span id="s-approved">0</span></div><div class="stat-sub">Ready for production</div></div>
+      </div>
+      <div id="dash-body"></div>
+    </div>
+    <!-- ALL STYLES -->
+    <div class="view" id="view-styles">
+      <div class="filter-bar" id="style-filters">
+        <div class="chip active" onclick="filterStyles('all',this)">All</div>
+        <div class="chip" onclick="filterStyles('active',this)">Active</div>
+        <div class="chip" onclick="filterStyles('pending',this)">Pending Approval</div>
+        <div class="chip" onclick="filterStyles('approved',this)">Approved</div>
+        <div class="chip" onclick="filterStyles('hold',this)">On Hold</div>
+      </div>
+      <div class="styles-grid" id="styles-grid"></div>
+      <div class="empty" id="styles-empty" style="display:none"><div class="ei">👖</div><h3>No styles found</h3></div>
+    </div>
+    <!-- STYLE DETAIL -->
+    <div class="view" id="view-detail">
+      <div class="detail-back" onclick="goBack()">← Back</div>
+      <div class="detail-hdr">
+        <div class="detail-hdr-top">
+          <div class="detail-img" onclick="triggerMainImg()">
+            <div id="d-img-inner" style="font-size:60px;opacity:.2;">👖</div>
+            <div class="img-overlay"><span style="font-size:20px;">📷</span><span>Upload Image</span></div>
+            <input type="file" id="inp-main-img" accept="image/*" style="display:none" onchange="onMainImg(event)">
+          </div>
+          <div class="detail-info">
+            <div class="d-no" id="d-no"></div>
+            <div class="d-name" id="d-name"></div>
+            <div id="d-status-wrap"></div>
+            <div id="d-buyer-badge"></div>
+            <div class="d-meta-grid">
+              <div class="d-meta-item"><label>Customer</label><span id="d-cust"></span></div>
+              <div class="d-meta-item"><label>Season</label><span id="d-season"></span></div>
+              <div class="d-meta-item"><label>Category</label><span id="d-cat"></span></div>
+              <div class="d-meta-item"><label>Target Price</label><span id="d-price"></span></div>
+              <div class="d-meta-item"><label>MOQ</label><span id="d-moq"></span></div>
+              <div class="d-meta-item"><label>Designer</label><span id="d-designer"></span></div>
+            </div>
+            <div class="prog-wrap">
+              <div class="prog-outer"><div class="prog-inner" id="d-prog" style="width:0%"></div></div>
+              <span class="prog-pct" id="d-prog-pct">0%</span>
+              <span style="font-size:11px;color:var(--g400);">complete</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('specs',this)">📐 Tech Specs</div>
+        <div class="tab" onclick="switchTab('3d',this)">🎨 3D Design</div>
+        <div class="tab" onclick="switchTab('cp',this)">📅 Critical Path</div>
+        <div class="tab" onclick="switchTab('samp',this)">🧪 Samples</div>
+        <div class="tab" onclick="switchTab('trim',this)">🔩 Trims</div>
+        <div class="tab" onclick="switchTab('wash',this)">💧 Wash</div>
+        <div class="tab" onclick="switchTab('gal',this)">🖼️ Gallery</div>
+        <div class="tab" onclick="switchTab('notes',this)">📝 Notes</div>
+        <div class="tab" onclick="switchTab('cost',this)">💰 Costing</div>
+      </div>
+      <div class="tab-pane active" id="tab-specs">
+        <div class="spec-box"><h4>Garment Construction</h4><div id="sp-construction"></div></div>
+        <div class="spec-box"><h4>Fabric &amp; Materials</h4><div id="sp-fabric"></div></div>
+        <div class="spec-box"><h4>Measurements (cm)</h4><div id="sp-measurements"></div></div>
+      </div>
+      <div class="tab-pane" id="tab-3d">
+        <div class="gallery-grid" id="gal-3d"></div>
+        <input type="file" id="inp-gal-3d" accept="image/*" multiple style="display:none" onchange="onGalleryImg(event,'3d')">
+        <div class="spec-box" style="margin-top:16px;"><h4>3D Design Notes</h4>
+          <textarea id="notes-3d" class="notes-ta" placeholder="Construction notes, fit model, design intent…"></textarea>
+          <button class="btn btn-primary" style="margin-top:9px;" onclick="saveNote('3d')">Save Notes</button>
+        </div>
+      </div>
+      <div class="tab-pane" id="tab-cp">
+        <div class="sec-hdr"><div class="sec-title">Development Timeline</div><button class="btn btn-outline" onclick="openModal('modal-milestone')">+ Add Milestone</button></div>
+        <div id="cp-detail"></div>
+      </div>
+      <div class="tab-pane" id="tab-samp">
+        <div class="sec-hdr"><div class="sec-title">Sample Rounds</div><button class="btn btn-primary" onclick="openModal('modal-sample')">+ Log Sample</button></div>
+        <table class="data-table"><thead><tr><th>Round</th><th>Type</th><th>Sent</th><th>Received</th><th>Result</th><th>Comments</th></tr></thead><tbody id="samp-tbody"></tbody></table>
+      </div>
+      <div class="tab-pane" id="tab-trim">
+        <div class="sec-hdr"><div class="sec-title">Trim Details</div><button class="btn btn-outline" onclick="openModal('modal-trim')">+ Add Trim</button></div>
+        <div class="trims-grid" id="trim-detail"></div>
+      </div>
+      <div class="tab-pane" id="tab-wash">
+        <div class="sec-hdr"><div class="sec-title">Wash Specifications</div><button class="btn btn-outline" onclick="openModal('modal-wash')">+ Add Wash</button></div>
+        <div class="wash-grid" id="wash-detail"></div>
+      </div>
+      <div class="tab-pane" id="tab-gal">
+        <div class="sec-hdr"><div class="sec-title">Photo Gallery</div><button class="btn btn-outline" onclick="document.getElementById('inp-gal-main').click()">📷 Upload</button></div>
+        <input type="file" id="inp-gal-main" accept="image/*" multiple style="display:none" onchange="onGalleryImg(event,'main')">
+        <div class="gallery-grid" id="gal-main"></div>
+      </div>
+      <div class="tab-pane" id="tab-notes">
+        <div class="spec-box"><h4>Development Notes</h4>
+          <textarea id="notes-general" class="notes-ta" placeholder="General notes, customer comms, fit comments…"></textarea>
+          <button class="btn btn-primary" style="margin-top:9px;" onclick="saveNote('general')">Save Notes</button>
+        </div>
+      </div>
+    </div>
+      <div class="tab-pane" id="tab-cost">
+        <!-- SUMMARY BANNER -->
+        <div id="cost-summary-bar" style="background:var(--denim);border-radius:11px;padding:16px 22px;margin-bottom:18px;display:flex;gap:0;flex-wrap:wrap;">
+          <div style="flex:1;min-width:120px;text-align:center;padding:4px 12px;border-right:1px solid var(--denim-light);">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);">Total Cost</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;" id="cs-total-cost">R0.00</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:4px 12px;border-right:1px solid var(--denim-light);">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);">Margin %</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--lime);" id="cs-margin-pct">0%</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:4px 12px;border-right:1px solid var(--denim-light);">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);">Sell Price (ex VAT)</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;" id="cs-sell-ex">R0.00</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:4px 12px;border-right:1px solid var(--denim-light);">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);">Retail incl. VAT</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--lime);" id="cs-retail-incl">R0.00</div>
+          </div>
+          <div style="flex:1;min-width:120px;text-align:center;padding:4px 12px;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g400);">Target Price</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--warn);" id="cs-target">R0.00</div>
+          </div>
+        </div>
+        <!-- GAP ALERT -->
+        <div id="cs-gap-alert" style="display:none;padding:9px 14px;border-radius:7px;margin-bottom:14px;font-size:13px;font-weight:600;"></div>
+        <!-- PRINT BUTTON -->
+        <div style="display:flex;justify-content:flex-end;gap:9px;margin-bottom:16px;">
+          <button class="btn btn-outline" onclick="costPrint()">🖨️ Print / Save PDF</button>
+          <button class="btn btn-primary" onclick="costRecalc()">↻ Recalculate</button>
+        </div>
+        <!-- SECTIONS GRID -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <!-- FABRIC -->
+          <div class="spec-box">
+            <h4 style="display:flex;justify-content:space-between;">Fabric <span id="cs-fab-sub" style="font-weight:400;color:var(--denim);font-size:12px;text-transform:none;letter-spacing:0;">R0.00</span></h4>
+            <div class="cost-row"><span class="cost-lbl">Consumption (m)</span><input class="cost-inp" id="cf-cons" type="number" step="0.01" value="1.40" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Fabric width (cm)</span><input class="cost-inp" id="cf-width" type="number" step="1" value="150" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Fabric price (R/m)</span><input class="cost-inp" id="cf-price" type="number" step="0.01" value="28.00" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Wastage %</span><input class="cost-inp" id="cf-waste" type="number" step="0.1" value="5" oninput="costRecalc()"></div>
+            <div class="cost-row cost-row-total"><span class="cost-lbl">Fabric cost</span><span class="cost-val" id="cf-total">R0.00</span></div>
+          </div>
+          <!-- CMT -->
+          <div class="spec-box">
+            <h4 style="display:flex;justify-content:space-between;">CMT <span id="cs-cmt-sub" style="font-weight:400;color:var(--denim);font-size:12px;text-transform:none;letter-spacing:0;">R0.00</span></h4>
+            <div class="cost-row"><span class="cost-lbl">SAM (minutes)</span><input class="cost-inp" id="cc-sam" type="number" step="0.1" value="52.1" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Line efficiency %</span><input class="cost-inp" id="cc-eff" type="number" step="1" value="65" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Labour rate (R/hr)</span><input class="cost-inp" id="cc-rate" type="number" step="0.01" value="28.50" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Thread & consumables</span><input class="cost-inp" id="cc-thread" type="number" step="0.01" value="1.50" oninput="costRecalc()"></div>
+            <div class="cost-row cost-row-total"><span class="cost-lbl">CMT cost</span><span class="cost-val" id="cc-total">R0.00</span></div>
+          </div>
+          <!-- TRIMS -->
+          <div class="spec-box">
+            <h4 style="display:flex;justify-content:space-between;">Trims &amp; Labels <span id="cs-trim-sub" style="font-weight:400;color:var(--denim);font-size:12px;text-transform:none;letter-spacing:0;">R0.00</span></h4>
+            <div id="cost-trims-rows"></div>
+            <div class="cost-row"><span class="cost-lbl">Other / misc trims</span><input class="cost-inp" id="ct-misc" type="number" step="0.01" value="2.00" oninput="costRecalc()"></div>
+            <div class="cost-row cost-row-total"><span class="cost-lbl">Trims total</span><span class="cost-val" id="ct-total">R0.00</span></div>
+          </div>
+          <!-- WASH & FINISHING -->
+          <div class="spec-box">
+            <h4 style="display:flex;justify-content:space-between;">Wash &amp; Finishing <span id="cs-wash-sub" style="font-weight:400;color:var(--denim);font-size:12px;text-transform:none;letter-spacing:0;">R0.00</span></h4>
+            <div class="cost-row"><span class="cost-lbl">Wash cost (R/unit)</span><input class="cost-inp" id="cw-wash" type="number" step="0.01" value="3.00" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Chemicals</span><input class="cost-inp" id="cw-chem" type="number" step="0.01" value="0.80" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Finishing / pressing</span><input class="cost-inp" id="cw-finish" type="number" step="0.01" value="1.20" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">QC / AQL</span><input class="cost-inp" id="cw-qc" type="number" step="0.01" value="0.50" oninput="costRecalc()"></div>
+            <div class="cost-row cost-row-total"><span class="cost-lbl">Wash total</span><span class="cost-val" id="cw-total">R0.00</span></div>
+          </div>
+        </div>
+        <!-- OVERHEADS & PRICING -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div class="spec-box">
+            <h4>Overheads &amp; Logistics</h4>
+            <div class="cost-row"><span class="cost-lbl">Factory overhead (R/unit)</span><input class="cost-inp" id="co-factory" type="number" step="0.01" value="10.00" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Packing material</span><input class="cost-inp" id="co-pack" type="number" step="0.01" value="1.50" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Transport / delivery</span><input class="cost-inp" id="co-trans" type="number" step="0.01" value="2.00" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Bank / payment charges %</span><input class="cost-inp" id="co-bank" type="number" step="0.1" value="1.5" oninput="costRecalc()"></div>
+            <div class="cost-row cost-row-total"><span class="cost-lbl">Overheads total</span><span class="cost-val" id="co-total">R0.00</span></div>
+          </div>
+          <div class="spec-box">
+            <h4>Pricing &amp; Margin</h4>
+            <div class="cost-row"><span class="cost-lbl" style="font-weight:700;color:var(--denim);">Total cost of goods</span><span class="cost-val" id="cp-cog" style="font-weight:700;color:var(--denim);">R0.00</span></div>
+            <div class="cost-row" style="margin-top:10px;"><span class="cost-lbl">Required margin %</span><input class="cost-inp" id="cp-margin" type="number" step="0.1" value="25" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Sell price ex VAT</span><span class="cost-val" id="cp-sell-ex">R0.00</span></div>
+            <div class="cost-row"><span class="cost-lbl">VAT (15%)</span><span class="cost-val" id="cp-vat">R0.00</span></div>
+            <div class="cost-row cost-row-total" style="background:rgba(164,202,57,.1);border-radius:6px;"><span class="cost-lbl" style="font-weight:700;color:var(--denim);">Retail incl. VAT</span><span class="cost-val" id="cp-retail" style="font-size:16px;font-weight:700;color:var(--denim);">R0.00</span></div>
+            <div class="cost-row" style="margin-top:10px;"><span class="cost-lbl">Buyer target price (R)</span><input class="cost-inp" id="cp-target" type="number" step="0.01" value="0" oninput="costRecalc()"></div>
+            <div class="cost-row"><span class="cost-lbl">Gap to target</span><span class="cost-val" id="cp-gap">—</span></div>
+          </div>
+        </div>
+        <!-- NOTES -->
+        <div class="spec-box">
+          <h4>Costing Notes</h4>
+          <textarea id="cost-notes" class="notes-ta" style="min-height:80px;" placeholder="Assumptions, exchange rates, alternate fabric options…"></textarea>
+          <button class="btn btn-primary" style="margin-top:9px;" onclick="saveCostNotes()">Save Notes</button>
+        </div>
+      </div>
+    <!-- CUSTOMERS -->
+
+    <div class="view" id="view-customers">
+      <div class="sec-hdr"><div><div class="sec-title">Customers &amp; Buyers</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">Retailer contacts and assigned buyers</div></div>
+        <button class="btn btn-primary" onclick="prepCustomerModal();openModal('modal-customer')">＋ Add Customer</button>
+      </div>
+      <div class="cust-cards-grid" id="cust-grid"></div>
+      <div class="empty" id="cust-empty" style="display:none"><div class="ei">🏢</div><h3>No customers yet</h3></div>
+    </div>
+    <!-- CRITICAL PATH -->
+    <div class="view" id="view-critpath">
+      <div class="alert alert-warn" id="cp-alert" style="display:none"></div>
+      <div class="sec-title" style="margin-bottom:14px;">All Style Timelines</div>
+      <div id="cp-all"></div>
+    </div>
+    <!-- SAMPLES ALL -->
+    <div class="view" id="view-samples">
+      <div class="sec-title" style="margin-bottom:14px;">Sample Log — All Styles</div>
+      <table class="data-table"><thead><tr><th>Style No.</th><th>Name</th><th>Customer</th><th>Buyer</th><th>Round</th><th>Type</th><th>Sent</th><th>Status</th></tr></thead><tbody id="samp-all-tbody"></tbody></table>
+    </div>
+    <!-- TRIMS ALL -->
+    <div class="view" id="view-trims">
+      <div class="sec-title" style="margin-bottom:14px;">Trims Library — All Styles</div>
+      <div class="trims-grid" id="trims-all"></div>
+    </div>
+    <!-- ENQUIRIES -->
+    <div class="view" id="view-enquiries">
+      <div class="enq-stats-grid">
+        <div class="enq-stat"><div class="enq-stat-val" id="es-new">0</div><div class="enq-stat-lbl">New</div></div>
+        <div class="enq-stat"><div class="enq-stat-val" id="es-open">0</div><div class="enq-stat-lbl">Open</div></div>
+        <div class="enq-stat"><div class="enq-stat-val" id="es-pending">0</div><div class="enq-stat-lbl">Awaiting Reply</div></div>
+        <div class="enq-stat"><div class="enq-stat-val" id="es-closed">0</div><div class="enq-stat-lbl">Closed</div></div>
+      </div>
+      <div class="filter-bar">
+        <div class="chip active" onclick="filterEnq('all',this)">All</div>
+        <div class="chip" onclick="filterEnq('new',this)">New</div>
+        <div class="chip" onclick="filterEnq('open',this)">Open</div>
+        <div class="chip" onclick="filterEnq('pending',this)">Awaiting Reply</div>
+        <div class="chip" onclick="filterEnq('closed',this)">Closed</div>
+        <div style="margin-left:auto;"><div class="search-box" style="background:#fff;"><span>🔍</span><input type="text" placeholder="Search…" oninput="searchEnq(this.value)" style="width:150px;"></div></div>
+      </div>
+      <div class="enq-grid" id="enq-grid"></div>
+      <div class="empty" id="enq-empty" style="display:none"><div class="ei">📩</div><h3>No enquiries yet</h3></div>
+    </div>
+    <!-- NEW ENQUIRY (full page) -->
+    <div class="view" id="view-new-enq">
+      <div style="max-width:780px;background:#fff;border-radius:12px;border:1px solid var(--g200);padding:26px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--denim);margin-bottom:3px;">Log New Enquiry</div>
+        <div style="font-size:13px;color:var(--g400);margin-bottom:22px;">Capture a buyer or customer enquiry and assign for follow-up.</div>
+        <div class="form-row"><div class="fg"><label>Subject</label><input type="text" id="neq-subject" placeholder="e.g. Price query on GD-JN-001"></div>
+          <div class="fg"><label>Enquiry Type</label><select id="neq-type"><option>Price Query</option><option>Style / Design Query</option><option>Sample Request</option><option>Delivery / Lead Time</option><option>Fabric / Wash Query</option><option>MOQ / Order Quantity</option><option>Costing Request</option><option>Range Presentation Request</option><option>General</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Customer</label><select id="neq-customer" onchange="neqPopulateBuyer()"><option value="">Select customer…</option></select></div>
+          <div class="fg"><label>Buyer / Contact</label><select id="neq-buyer"><option value="">Select buyer…</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Related Style (optional)</label><select id="neq-style"><option value="">Not style-specific</option></select></div>
+          <div class="fg"><label>Priority</label><select id="neq-priority"><option value="high">High — Respond today</option><option value="medium" selected>Medium — Within 2 days</option><option value="low">Low — When available</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Date Received</label><input type="date" id="neq-date"></div>
+          <div class="fg"><label>Channel</label><select id="neq-channel"><option>WhatsApp</option><option>Email</option><option>Phone Call</option><option>In-person Meeting</option><option>Teams / Zoom</option><option>Other</option></select></div>
+        </div>
+        <div class="form-row one"><div class="fg"><label>Enquiry Details</label><textarea id="neq-detail" style="min-height:90px;" placeholder="Describe the full enquiry…"></textarea></div></div>
+        <div class="form-row">
+          <div class="fg"><label>Assigned To</label><input type="text" id="neq-assigned" placeholder="e.g. Rajan P, Suren N"></div>
+          <div class="fg"><label>Initial Response / Action</label><input type="text" id="neq-response" placeholder="What was communicated…"></div>
+        </div>
+        <div style="display:flex;gap:9px;margin-top:6px;">
+          <button class="btn btn-primary" onclick="saveNeq()">Save Enquiry →</button>
+          <button class="btn btn-outline" onclick="nav('enquiries')">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <!-- BUYERS DATABASE -->
+    <div class="view" id="view-buyers-db">
+      <div class="sec-hdr">
+        <div><div class="sec-title">Buyers Database</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">All buyer contacts across all customers</div></div>
+        <div style="display:flex;gap:9px;align-items:center;">
+          <div class="search-box" style="background:#fff;"><span>🔍</span><input type="text" id="bdb-search" placeholder="Search buyers…" oninput="filterBDB(this.value)" style="width:180px;"></div>
+        </div>
+      </div>
+      <div class="filter-bar" id="bdb-cust-filters"></div>
+      <table class="bdb-table">
+        <thead><tr><th>Buyer</th><th>Role</th><th>Customer</th><th>Contact</th><th>Styles</th><th>Actions</th></tr></thead>
+        <tbody id="bdb-tbody"></tbody>
+      </table>
+      <div class="empty" id="bdb-empty" style="display:none"><div class="ei">👥</div><h3>No buyers found</h3></div>
+    </div>
+    <!-- TECH PACK -->
+    <div class="view" id="view-techpack">
+      <div style="max-width:840px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--denim);margin-bottom:3px;">Tech Pack Upload</div>
+        <div style="font-size:13px;color:var(--g400);margin-bottom:20px;">Upload a customer PDF — AI extracts specs, fabric, measurements, wash and dates automatically.</div>
+        <div id="tp-upload-area">
+          <div class="tp-zone" id="tp-drop" onclick="document.getElementById('tp-file-inp').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="onTpDrop(event)">
+            <div style="font-size:48px;margin-bottom:11px;">📄</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--denim);margin-bottom:5px;">Drop PDF Tech Pack here</div>
+            <div style="font-size:13px;color:var(--g400);">or click to browse · PDF only · AI reads and extracts all fields</div>
+            <input type="file" id="tp-file-inp" accept=".pdf" style="display:none" onchange="onTpUpload(event)">
+          </div>
+          <div style="margin-top:16px;background:#fff;border-radius:9px;border:1px solid var(--g200);padding:16px 18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--denim);margin-bottom:9px;">AI extracts automatically:</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;font-size:12px;color:var(--g600);">
+              <div>✅ Style number &amp; name</div><div>✅ Customer / season / category</div><div>✅ Target price &amp; MOQ</div>
+              <div>✅ Garment construction specs</div><div>✅ Fabric composition &amp; weight</div><div>✅ Measurements</div>
+              <div>✅ Wash specifications</div><div>✅ Trim details</div><div>✅ Critical path / key dates</div>
+            </div>
+          </div>
+        </div>
+        <div id="tp-processing" style="display:none;text-align:center;padding:44px 20px;background:#fff;border-radius:11px;border:1px solid var(--g200);">
+          <div class="tp-spinner"></div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--denim);margin-bottom:6px;">Reading tech pack…</div>
+          <div style="font-size:13px;color:var(--g400);" id="tp-status">Extracting specs and measurements</div>
+        </div>
+        <div id="tp-results" style="display:none;"></div>
+      </div>
+    </div>
+    <!-- PHOTO ANALYSIS -->
+    <div class="view" id="view-photo">
+      <div style="max-width:880px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--denim);margin-bottom:3px;">Photo Analysis</div>
+        <div style="font-size:13px;color:var(--g400);margin-bottom:18px;">Upload any garment photo — AI identifies fabric, wash, trims, size spec, then creates a style and enquiry.</div>
+        <div class="pa-ctx-bar">
+          <div class="pa-field"><label>Customer (optional)</label><select id="pa-cust" onchange="paPopulateBuyer()"><option value="">Select customer…</option></select></div>
+          <div class="pa-field"><label>Buyer (optional)</label><select id="pa-buyer"><option value="">Select buyer…</option></select></div>
+          <div class="pa-field"><label>Season</label><select id="pa-season"><option>AW 2026</option><option>SS 2027</option><option>AW 2027</option><option>SS 2028</option></select></div>
+          <div style="font-size:12px;color:var(--g400);align-self:flex-end;padding-bottom:7px;">Pre-select to auto-link size spec &amp; enquiry</div>
+        </div>
+        <div id="pa-upload-area">
+          <div class="pa-zone" id="pa-drop" onclick="document.getElementById('pa-file-inp').click()" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="onPaDrop(event)">
+            <div style="font-size:50px;margin-bottom:11px;">📸</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--denim);margin-bottom:5px;">Drop garment photo here</div>
+            <div style="font-size:13px;color:var(--g400);">or click to browse · JPG, PNG, HEIC · flat lay, sample, or worn photo</div>
+            <input type="file" id="pa-file-inp" accept="image/*" style="display:none" onchange="onPaUpload(event)">
+          </div>
+          <div style="margin-top:14px;background:#fff;border-radius:9px;border:1px solid var(--g200);padding:15px 18px;">
+            <div style="font-size:12px;font-weight:700;color:var(--denim);margin-bottom:8px;">What AI analyses from the photo:</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;font-size:12px;color:var(--g600);">
+              <div>👖 Garment type &amp; silhouette</div><div>🎨 Colour &amp; finish</div><div>📐 Fit &amp; construction</div>
+              <div>🧵 Fabric composition estimate</div><div>💧 Wash process step-by-step</div><div>🔩 Trim identification</div>
+              <div>📏 Size spec (matched or suggested)</div><div>💰 Estimated cost range</div><div>⚠️ Development risk flags</div>
+            </div>
+          </div>
+        </div>
+        <div id="pa-processing" style="display:none;text-align:center;padding:44px 20px;background:#fff;border-radius:11px;border:1px solid var(--g200);">
+          <div class="tp-spinner"></div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--denim);margin-bottom:6px;">Analysing garment…</div>
+          <div style="font-size:13px;color:var(--g400);" id="pa-status">Identifying garment type and construction</div>
+        </div>
+        <div id="pa-results" style="display:none;"></div>
+      </div>
+    </div>
+    <!-- SETTINGS / GOOGLE SHEETS -->
+    <div class="view" id="view-settings">
+      <div style="max-width:720px;">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:var(--denim);margin-bottom:3px;">Google Sheets — Live Database</div>
+        <div style="font-size:13px;color:var(--g400);margin-bottom:22px;">Connect the JDP app to a Google Sheet so all staff share the same live data.</div>
+
+        <!-- CONNECTION STATUS -->
+        <div id="gs-conn-status" style="border-radius:10px;padding:16px 20px;margin-bottom:22px;border:1px solid var(--g200);background:#fff;display:flex;align-items:center;gap:14px;">
+          <div id="gs-conn-dot" style="width:14px;height:14px;border-radius:50%;background:var(--g400);flex-shrink:0;"></div>
+          <div><div id="gs-conn-label" style="font-weight:700;font-size:14px;color:var(--denim);">Not connected</div>
+          <div id="gs-conn-sub" style="font-size:12px;color:var(--g400);margin-top:2px;">Enter your Sheet ID and API Key below to connect.</div></div>
+          <button class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="gsSyncAll(true)">↻ Sync Now</button>
+        </div>
+
+        <!-- CREDENTIALS -->
+        <div style="background:#fff;border-radius:11px;border:1px solid var(--g200);padding:22px;margin-bottom:18px;">
+          <div style="font-size:13px;font-weight:700;color:var(--denim);margin-bottom:14px;">Connection Settings</div>
+          <div class="form-row one"><div class="fg"><label>Google Sheet ID</label>
+            <input type="text" id="gs-inp-sheetid" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms" value="">
+            <div style="font-size:11px;color:var(--g400);margin-top:4px;">The long ID from your Sheet URL: docs.google.com/spreadsheets/d/<strong>[THIS PART]</strong>/edit</div>
+          </div></div>
+          <div class="form-row one" style="margin-top:12px;"><div class="fg"><label>Google API Key</label>
+            <input type="password" id="gs-inp-apikey" placeholder="AIzaSy…">
+            <div style="font-size:11px;color:var(--g400);margin-top:4px;">From Google Cloud Console → APIs &amp; Services → Credentials. Must have Sheets API enabled.</div>
+          </div></div>
+          <div style="display:flex;gap:9px;margin-top:16px;">
+            <button class="btn btn-primary" onclick="gsSaveConfig()">Save &amp; Connect</button>
+            <button class="btn btn-outline" onclick="gsDisconnect()">Disconnect</button>
+          </div>
+        </div>
+
+        <!-- SETUP GUIDE -->
+        <div style="background:#fff;border-radius:11px;border:1px solid var(--g200);padding:22px;margin-bottom:18px;">
+          <div style="font-size:13px;font-weight:700;color:var(--denim);margin-bottom:16px;">⚙️ One-time Setup Guide</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:12px;"><div class="step-num">1</div><div><div style="font-size:13px;font-weight:600;color:var(--denim);">Create the Google Sheet</div><div style="font-size:12px;color:var(--g600);margin-top:3px;">Go to <a href="https://sheets.google.com" target="_blank" style="color:var(--lime-dark);">sheets.google.com</a> → create a new blank spreadsheet. Name it <strong>7 Trees JDP</strong>. Click the button below to create the required sheet tabs automatically, or manually create three tabs named exactly: <code style="background:var(--g100);padding:1px 5px;border-radius:3px;">Customers</code>, <code style="background:var(--g100);padding:1px 5px;border-radius:3px;">Styles</code>, <code style="background:var(--g100);padding:1px 5px;border-radius:3px;">Enquiries</code></div></div></div>
+            <div style="display:flex;gap:12px;"><div class="step-num">2</div><div><div style="font-size:13px;font-weight:600;color:var(--denim);">Enable the Google Sheets API</div><div style="font-size:12px;color:var(--g600);margin-top:3px;">Go to <a href="https://console.cloud.google.com" target="_blank" style="color:var(--lime-dark);">console.cloud.google.com</a> → create a project → search for <strong>Google Sheets API</strong> → Enable it.</div></div></div>
+            <div style="display:flex;gap:12px;"><div class="step-num">3</div><div><div style="font-size:13px;font-weight:600;color:var(--denim);">Create an API Key</div><div style="font-size:12px;color:var(--g600);margin-top:3px;">In Google Cloud Console → APIs &amp; Services → Credentials → <strong>+ Create Credentials → API Key</strong>. Copy the key and paste it above. Restrict it to the Sheets API and your domain for security.</div></div></div>
+            <div style="display:flex;gap:12px;"><div class="step-num">4</div><div><div style="font-size:13px;font-weight:600;color:var(--denim);">Share your Sheet</div><div style="font-size:12px;color:var(--g600);margin-top:3px;">In Google Sheets → Share → set to <strong>"Anyone with the link can edit"</strong>. This allows the API to write data. Copy the Sheet ID from the URL and paste it above.</div></div></div>
+            <div style="display:flex;gap:12px;"><div class="step-num">5</div><div><div style="font-size:13px;font-weight:600;color:var(--denim);">Initialise the sheet headers</div><div style="font-size:12px;color:var(--g600);margin-top:3px;">Once connected, click <strong>Initialise Sheet Headers</strong> below — this writes the column headers to each tab so the app knows where to store each field.</div></div></div>
+            <div style="display:flex;gap:12px;"><div class="step-num">6</div><div><div style="font-size:13px;font-weight:600;color:var(--denim);">Share the HTML file via WorkDrive</div><div style="font-size:12px;color:var(--g600);margin-top:3px;">Upload <strong>jeans-dev-program.html</strong> to your Zoho WorkDrive shared folder. Every staff member opens it from WorkDrive — they all connect to the same Sheet, so they all see the same data.</div></div></div>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="gsInitHeaders()">Initialise Sheet Headers</button>
+            <button class="btn btn-outline" onclick="gsPushAll()">⬆ Push All Local Data to Sheet</button>
+            <button class="btn btn-outline" onclick="gsSyncAll(true)">⬇ Pull All Data from Sheet</button>
+          </div>
+        </div>
+
+        <!-- SYNC LOG -->
+        <div style="background:#fff;border-radius:11px;border:1px solid var(--g200);padding:18px;">
+          <div style="font-size:13px;font-weight:700;color:var(--denim);margin-bottom:11px;">Sync Log</div>
+          <div id="gs-log" style="font-size:12px;color:var(--g600);font-family:monospace;max-height:200px;overflow-y:auto;background:var(--g100);border-radius:6px;padding:11px;line-height:1.8;">No activity yet.</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end content -->
+</div><!-- end main -->
+</div><!-- end app -->
+<!-- MODALS -->
+<!-- Customer Modal -->
+<div class="modal-overlay" id="modal-customer">
+  <div class="modal"><div class="modal-hdr"><div class="modal-title">Add Customer</div><button class="modal-close" onclick="closeModal('modal-customer')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="fg"><label>Company Name</label><input type="text" id="cm-name" placeholder="e.g. Ackermans"></div>
+      <div class="fg"><label>Retailer Type</label><select id="cm-type"><option>Mass Market</option><option>Value Chain</option><option>Mid-Market</option><option>Premium</option><option>Online</option><option>Other</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>City / Address</label><input type="text" id="cm-address" placeholder="e.g. Cape Town"></div>
+      <div class="fg"><label>Our Account Manager</label><input type="text" id="cm-acct" placeholder="Name"></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>General Email</label><input type="email" id="cm-email" placeholder="buying@retailer.co.za"></div>
+      <div class="fg"><label>General Phone</label><input type="tel" id="cm-phone" placeholder="+27 21 000 0000"></div>
+    </div>
+    <div class="form-row one"><div class="fg"><label>Notes (terms, lead times)</label><textarea id="cm-notes"></textarea></div></div>
+    <div class="form-divider">Buyers / Contacts</div>
+    <div id="cm-buyers-list"></div>
+    <button class="btn btn-outline" style="width:100%;margin-top:7px;" onclick="addBuyerRow()">＋ Add Buyer / Contact</button>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-customer')">Cancel</button><button class="btn btn-primary" onclick="saveCustomer()">Save Customer →</button></div>
+  </div>
+</div>
+<!-- Style Modal -->
+<div class="modal-overlay" id="modal-style">
+  <div class="modal"><div class="modal-hdr"><div class="modal-title">New Style Development</div><button class="modal-close" onclick="closeModal('modal-style')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="fg"><label>Style Number</label><input type="text" id="sm-no" placeholder="e.g. GD-JN-001"></div>
+      <div class="fg"><label>Style Name</label><input type="text" id="sm-name" placeholder="e.g. Girls Skinny Jean"></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Customer</label><select id="sm-cust" onchange="smPopulateBuyer()"><option value="">Select customer…</option></select></div>
+      <div class="fg"><label>Assigned Buyer</label><select id="sm-buyer"><option value="">Select buyer…</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Season</label><select id="sm-season"><option>SS 2025</option><option>AW 2025</option><option>SS 2026</option><option>AW 2026</option><option>SS 2027</option><option>AW 2027</option></select></div>
+      <div class="fg"><label>Category</label><select id="sm-cat"><option>Girls Denim</option><option>Boys Denim</option><option>Infants</option><option>Womens</option><option>Mens</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Status</label><select id="sm-status"><option value="active">Active</option><option value="pending">Pending Approval</option><option value="approved">Approved</option><option value="hold">On Hold</option></select></div>
+      <div class="fg"><label>Target Price (R)</label><input type="number" id="sm-price" placeholder="145"></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>MOQ (units)</label><input type="number" id="sm-moq" placeholder="500"></div>
+      <div class="fg"><label>Designer</label><input type="text" id="sm-designer" placeholder="Designer name"></div>
+    </div>
+    <div class="form-row one"><div class="fg"><label>Description</label><textarea id="sm-desc"></textarea></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-style')">Cancel</button><button class="btn btn-primary" onclick="saveStyle()">Create Style →</button></div>
+  </div>
+</div>
+<!-- Sample Modal -->
+<div class="modal-overlay" id="modal-sample">
+  <div class="modal"><div class="modal-hdr"><div class="modal-title">Log Sample Round</div><button class="modal-close" onclick="closeModal('modal-sample')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="fg"><label>Round</label><select id="samp-round"><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>PP</option><option>TOP</option></select></div>
+      <div class="fg"><label>Sample Type</label><select id="samp-type"><option>Proto</option><option>Fit Sample</option><option>Salesman Sample</option><option>Pre-Production</option><option>TOP</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Date Sent</label><input type="date" id="samp-sent"></div>
+      <div class="fg"><label>Date Received (Customer)</label><input type="date" id="samp-recv"></div>
+    </div>
+    <div class="form-row one"><div class="fg"><label>Result</label><select id="samp-result"><option value="pending">Pending</option><option value="approved">Approved</option><option value="comments">Approved with Comments</option><option value="rejected">Rejected</option></select></div></div>
+    <div class="form-row one"><div class="fg"><label>Customer Comments</label><textarea id="samp-comments" placeholder="Fit comments, change requests…"></textarea></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-sample')">Cancel</button><button class="btn btn-primary" onclick="saveSample()">Save Sample</button></div>
+  </div>
+</div>
+<!-- Trim Modal -->
+<div class="modal-overlay" id="modal-trim">
+  <div class="modal"><div class="modal-hdr"><div class="modal-title">Add Trim</div><button class="modal-close" onclick="closeModal('modal-trim')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="fg"><label>Trim Type</label><select id="trim-type"><option>Rivets</option><option>Button</option><option>Zip</option><option>Label — Waistband</option><option>Label — Care</option><option>Label — Brand</option><option>Patch</option><option>Bartack</option><option>Thread</option><option>Hangtag</option><option>Elastic</option><option>Other</option></select></div>
+      <div class="fg"><label>Supplier</label><input type="text" id="trim-supplier" placeholder="e.g. YKK, Coats"></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Colour / Finish</label><input type="text" id="trim-colour" placeholder="e.g. Antique Brass"></div>
+      <div class="fg"><label>Size / Spec</label><input type="text" id="trim-size" placeholder="e.g. 17mm"></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Status</label><select id="trim-status"><option value="pending">Pending</option><option value="approved">Approved</option><option value="ordered">Ordered</option><option value="received">Received</option></select></div>
+      <div class="fg"><label>Lead Time (days)</label><input type="number" id="trim-lead" placeholder="21"></div>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-trim')">Cancel</button><button class="btn btn-primary" onclick="saveTrim()">Add Trim</button></div>
+  </div>
+</div>
+<!-- Wash Modal -->
+<div class="modal-overlay" id="modal-wash">
+  <div class="modal"><div class="modal-hdr"><div class="modal-title">Add Wash Specification</div><button class="modal-close" onclick="closeModal('modal-wash')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="fg"><label>Wash Name</label><input type="text" id="wash-name" placeholder="e.g. Mid Stone Wash"></div>
+      <div class="fg"><label>Wash Code</label><input type="text" id="wash-code" placeholder="e.g. WSH-MID-02"></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Wash Type</label><select id="wash-type"><option>Stone Wash</option><option>Enzyme Wash</option><option>Acid Wash</option><option>Sand Blast</option><option>Bleach Wash</option><option>Indigo</option><option>Raw Denim</option><option>Over-dye</option><option>Custom</option></select></div>
+      <div class="fg"><label>Shade</label><select id="wash-shade"><option>Light</option><option>Mid</option><option>Dark</option><option>Black</option><option>Custom</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Laundry / Mill</label><input type="text" id="wash-laundry" placeholder="Laundry name"></div>
+      <div class="fg"><label>Status</label><select id="wash-status"><option value="pending">Pending</option><option value="approved">Lab Dip Approved</option><option value="rejected">Rejected</option></select></div>
+    </div>
+    <div class="form-row one"><div class="fg"><label>Recipe / Notes</label><textarea id="wash-notes"></textarea></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-wash')">Cancel</button><button class="btn btn-primary" onclick="saveWash()">Add Wash</button></div>
+  </div>
+</div>
+<!-- Milestone Modal -->
+<div class="modal-overlay" id="modal-milestone">
+  <div class="modal"><div class="modal-hdr"><div class="modal-title">Add Milestone</div><button class="modal-close" onclick="closeModal('modal-milestone')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row one"><div class="fg"><label>Milestone</label><select id="ms-stage"><option>Design Brief</option><option>Fabric Sourcing</option><option>Proto Sample</option><option>1st Fit Sample</option><option>2nd Fit Sample</option><option>Trims Approval</option><option>Wash Approval</option><option>PP Sample</option><option>TOP</option><option>Bulk Order Placed</option><option>Bulk Cut</option><option>Bulk Production</option><option>Final QC</option><option>Shipment</option></select></div></div>
+    <div class="form-row"><div class="fg"><label>Target Date</label><input type="date" id="ms-date"></div>
+      <div class="fg"><label>Status</label><select id="ms-status"><option value="upcoming">Upcoming</option><option value="active">In Progress</option><option value="done">Complete</option><option value="overdue">Overdue</option></select></div>
+    </div>
+    <div class="form-row one"><div class="fg"><label>Responsible Person / Team</label><input type="text" id="ms-owner" placeholder="Person or team"></div></div>
+    <div class="form-row one"><div class="fg"><label>Notes</label><textarea id="ms-notes" placeholder="Context, blockers…"></textarea></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-milestone')">Cancel</button><button class="btn btn-primary" onclick="saveMilestone()">Add Milestone</button></div>
+  </div>
+</div>
+<!-- Enquiry Modal -->
+<div class="modal-overlay" id="modal-enq">
+  <div class="modal modal-wide"><div class="modal-hdr"><div class="modal-title">Log Enquiry</div><button class="modal-close" onclick="closeModal('modal-enq')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="fg"><label>Subject</label><input type="text" id="eq-subject" placeholder="e.g. Price query on GD-JN-001"></div>
+      <div class="fg"><label>Enquiry Type</label><select id="eq-type"><option>Price Query</option><option>Style / Design Query</option><option>Sample Request</option><option>Delivery / Lead Time</option><option>Fabric / Wash Query</option><option>MOQ / Order Quantity</option><option>Costing Request</option><option>Range Presentation Request</option><option>General</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Customer</label><select id="eq-cust" onchange="eqPopulateBuyer()"><option value="">Select customer…</option></select></div>
+      <div class="fg"><label>Buyer</label><select id="eq-buyer"><option value="">Select buyer…</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Related Style</label><select id="eq-style"><option value="">Not style-specific</option></select></div>
+      <div class="fg"><label>Priority</label><select id="eq-priority"><option value="high">High — Today</option><option value="medium" selected>Medium — 2 days</option><option value="low">Low — When available</option></select></div>
+    </div>
+    <div class="form-row"><div class="fg"><label>Date Received</label><input type="date" id="eq-date"></div>
+      <div class="fg"><label>Channel</label><select id="eq-channel"><option>WhatsApp</option><option>Email</option><option>Phone Call</option><option>In-person Meeting</option><option>Teams / Zoom</option><option>Other</option></select></div>
+    </div>
+    <div class="form-row one"><div class="fg"><label>Enquiry Details</label><textarea id="eq-detail" style="min-height:80px;" placeholder="Describe the full enquiry…"></textarea></div></div>
+    <div class="form-row"><div class="fg"><label>Assigned To</label><input type="text" id="eq-assigned" placeholder="e.g. Rajan P"></div>
+      <div class="fg"><label>Initial Response</label><input type="text" id="eq-response" placeholder="What was communicated…"></div>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-enq')">Cancel</button><button class="btn btn-primary" onclick="saveEnq()">Save Enquiry →</button></div>
+  </div>
+</div>
+<!-- Enquiry Detail Modal -->
+<div class="modal-overlay" id="modal-enq-detail">
+  <div class="modal" style="width:680px;max-width:96vw;">
+    <div class="modal-hdr"><div class="modal-title" id="enq-detail-title">Enquiry Detail</div><button class="modal-close" onclick="closeModal('modal-enq-detail')">✕</button></div>
+    <div class="modal-body" id="enq-detail-body"></div>
+    <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-enq-detail')">Close</button><button class="btn btn-primary" onclick="openFollowUp()">＋ Add Follow-up</button></div>
+  </div>
+</div>
+<!-- Follow-up Modal -->
+<div class="modal-overlay" id="modal-followup">
+  <div class="modal"><div class="modal-hdr"><div class="modal-title">Add Follow-up Note</div><button class="modal-close" onclick="closeModal('modal-followup')">✕</button></div>
+  <div class="modal-body">
+    <div class="form-row"><div class="fg"><label>Date</label><input type="date" id="fu-date"></div>
+      <div class="fg"><label>Update Status To</label><select id="fu-status"><option value="">Keep current</option><option value="open">Open</option><option value="pending">Awaiting Reply</option><option value="closed">Closed / Resolved</option></select></div>
+    </div>
+    <div class="form-row one"><div class="fg"><label>Note / Action Taken</label><textarea id="fu-note" style="min-height:80px;" placeholder="What was communicated, sent, or actioned…"></textarea></div></div>
+    <div class="form-row one"><div class="fg"><label>Next Action Required</label><input type="text" id="fu-next" placeholder="e.g. Send costing by Friday…"></div></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-followup')">Cancel</button><button class="btn btn-primary" onclick="saveFollowUp()">Save Follow-up</button></div>
+  </div>
+</div>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+var customers=[], styles=[], enquiries=[];
+var curStyleId=null, prevView='dashboard', curEnqId=null;
+var styleFilter='all', enqFilter='all', bdbCustFilter=null;
+var buyerRowN=0;
+
+// ── GOOGLE SHEETS CONFIG ───────────────────────────────────────────────────────
+var GS={
+  apiKey: localStorage.getItem('jdp_gs_apikey')||'',
+  sheetId: localStorage.getItem('jdp_gs_sheetid')||'',
+  connected: false,
+  syncing: false
+};
+var GS_SHEETS={customers:'Customers',styles:'Styles',enquiries:'Enquiries'};
+// Column headers for each sheet — ORDER MATTERS, must match pack/unpack functions
+var GS_COLS={
+  customers:['id','name','type','address','acct','email','phone','notes','buyers_json'],
+  styles:['id','no','name','custId','buyer','season','cat','status','price','moq','designer','img','progress',
+          'specs_json','milestones_json','samples_json','trims_json','washes_json',
+          'gal3d_json','galMain_json','notes3d','notesGen','costNotes','costing_json'],
+  enquiries:['id','ref','subject','type','custId','buyer','styleId','priority','date','channel',
+             'status','detail','assigned','response','followups_json']
+};
+
+var ICONS={Rivets:'🔩',Button:'🔘',Zip:'🔀','Label — Waistband':'🏷️','Label — Care':'🏷️','Label — Brand':'🏷️',Patch:'📄',Bartack:'🧵',Thread:'🧵',Hangtag:'🎫',Elastic:'📏',Other:'📦'};
+var WC={'Light':'#c8d8e8','Mid':'#7a98b8','Dark':'#2e4a6a','Black':'#141e2a','Custom':'#8b5c2e'};
+var CL={Ackermans:'🛍️',PEP:'🏪',Jet:'✈️',Woolworths:'🌿','Mr Price':'🏷️',Truworths:'💎',Foschini:'👗'};
+var AV=['#1a2744','#6A3D2A','#3a4e78','#8aaa2e','#b45309','#1d4ed8','#7c3aed','#be185d'];
+var SBL={active:'sb-active',pending:'sb-pending',approved:'sb-approved',hold:'sb-hold'};
+var STL={active:'Active',pending:'Pending',approved:'Approved',hold:'On Hold'};
+var ENQ_SBL={new:'est-new',open:'est-open',pending:'est-pending',closed:'est-closed'};
+var ENQ_STL={new:'New',open:'Open',pending:'Awaiting Reply',closed:'Closed'};
+var CH_IC={WhatsApp:'💬',Email:'✉️','Phone Call':'📞','In-person Meeting':'🤝','Teams / Zoom':'💻',Other:'📋'};
+var DS={
+  construction:[['Silhouette','Slim / Regular Fit'],['Rise','Mid Rise'],['Fly','5-Stitch Zip Fly'],['Pockets','5-Pocket Configuration'],['Waistband','Straight, Belt Loops'],['Back Yoke','Double Yoke']],
+  fabric:[['Fabric Composition','98% Cotton / 2% Elastane'],['Weight','11.5 oz/yd²'],['Width','57–58"'],['Weave','3×1 RHT Twill'],['Mill','—'],['Fabric Ref','—']],
+  measurements:[['Waist','—'],['Hip','—'],['Thigh','—'],['Inseam','—'],['Front Rise','—'],['Back Rise','—'],['Leg Opening','—']]
+};
+var PA_SPECS={
+  'Girls Denim':{sizes:['3-4','5-6','7-8','9-10','11-12','13-14'],measurements:{'Waist (cm)':['46','50','54','57','61','65'],'Hip (cm)':['55','59','64','68','73','78'],'Thigh (cm)':['28','30','33','35','38','41'],'Inseam (cm)':['36','40','45','50','54','58'],'Front Rise (cm)':['17','18','19','20','21','22'],'Back Rise (cm)':['22','23','25','26','28','29']}},
+  'Boys Denim':{sizes:['3-4','5-6','7-8','9-10','11-12','13-14'],measurements:{'Waist (cm)':['48','52','56','60','64','68'],'Hip (cm)':['56','60','65','70','75','80'],'Thigh (cm)':['29','31','34','37','40','43'],'Inseam (cm)':['37','42','47','52','56','60'],'Front Rise (cm)':['18','19','20','21','22','23'],'Back Rise (cm)':['23','24','26','27','29','30']}},
+  'Womens':{sizes:['XS','S','M','L','XL','XXL'],measurements:{'Waist (cm)':['64','68','72','78','84','90'],'Hip (cm)':['88','92','96','102','108','114'],'Thigh (cm)':['52','55','58','62','66','70'],'Inseam (cm)':['76','76','78','78','80','80'],'Front Rise (cm)':['24','24','25','26','27','28'],'Back Rise (cm)':['31','31','32','33','34','35']}},
+  'Mens':{sizes:['30','32','34','36','38','40'],measurements:{'Waist (cm)':['76','82','88','94','100','106'],'Hip (cm)':['94','100','106','112','118','124'],'Thigh (cm)':['58','62','66','70','74','78'],'Inseam (cm)':['81','81','81','81','81','81'],'Front Rise (cm)':['28','28','29','29','30','30'],'Back Rise (cm)':['36','36','37','37','38','38']}},
+  'Infants':{sizes:['0-3m','3-6m','6-12m','12-18m','18-24m','2-3yr'],measurements:{'Waist (cm)':['36','38','40','42','44','46'],'Hip (cm)':['44','47','50','53','56','59'],'Thigh (cm)':['20','21','22','23','24','25'],'Inseam (cm)':['14','17','20','23','26','30'],'Front Rise (cm)':['14','15','15','16','16','17'],'Back Rise (cm)':['18','18','19','19','20','21']}}
+};
+
+// ── DEMO DATA ─────────────────────────────────────────────────────────────────
+function loadDemo(){
+  customers=[
+    {id:1,name:'Ackermans',type:'Value Chain',address:'Kuilsriver, Cape Town',acct:'Rajan Pillay',email:'buying@ackermans.co.za',phone:'+27 21 900 5000',notes:'Range submission: bi-annual. Lead time: 16 weeks.',buyers:[{name:'Nalini Govender',role:'Senior Buyer — Childrenswear',email:'nalini.g@ackermans.co.za',phone:'+27 82 555 1101',wa:'+27 82 555 1101'},{name:'Taryn Botha',role:'Buyer — Denim',email:'taryn.b@ackermans.co.za',phone:'+27 71 444 2202',wa:''}]},
+    {id:2,name:'PEP',type:'Mass Market',address:'Kuilsriver, Cape Town',acct:'Suren Naidoo',email:'merchandise@pep.co.za',phone:'+27 21 929 4400',notes:'Price-driven. High volumes. 6-week lead time preference.',buyers:[{name:'Bongiwe Dlamini',role:'Buyer — Boys Wear',email:'bongiwe.d@pep.co.za',phone:'+27 83 667 3303',wa:'+27 83 667 3303'},{name:'Sharon Els',role:'Buyer Assistant',email:'sharon.e@pep.co.za',phone:'+27 72 889 4404',wa:''}]},
+    {id:3,name:'Woolworths',type:'Premium',address:'Cape Town CBD',acct:'Priya Moodley',email:'buying@woolworths.co.za',phone:'+27 21 407 9111',notes:'Quality-first. Sustainability standards. BCI Cotton preferred.',buyers:[{name:'Kirsten van der Merwe',role:'Buyer — Girls Wear',email:'kirsten.v@woolworths.co.za',phone:'+27 84 321 5505',wa:'+27 84 321 5505'}]}
+  ];
+  styles=[
+    {id:1,no:'GD-JN-001',name:'Girls Skinny Jean',custId:1,buyer:'Nalini Govender',season:'AW 2026',cat:'Girls Denim',status:'active',price:'R145',moq:'1000',designer:'Priya M',img:null,progress:60,specs:clone(DS),milestones:[{stage:'Design Brief',date:'2026-01-15',status:'done',owner:'Priya M',notes:'Approved by buyer'},{stage:'Fabric Sourcing',date:'2026-01-30',status:'done',owner:'Suren N',notes:''},{stage:'Proto Sample',date:'2026-02-20',status:'done',owner:'Sample Room',notes:''},{stage:'1st Fit Sample',date:'2026-03-15',status:'active',owner:'Suren N',notes:''},{stage:'Trims Approval',date:'2026-04-01',status:'upcoming',owner:'Suren N',notes:''},{stage:'Wash Approval',date:'2026-04-10',status:'upcoming',owner:'Laundry',notes:''},{stage:'PP Sample',date:'2026-05-01',status:'upcoming',owner:'Sample Room',notes:''},{stage:'Shipment',date:'2026-07-30',status:'upcoming',owner:'Logistics',notes:''}],samples:[{round:'1st',type:'Proto',sent:'2026-02-15',recv:'2026-02-22',result:'approved',comments:'Good fit, adjust knee seam'},{round:'2nd',type:'Fit Sample',sent:'2026-03-10',recv:'',result:'pending',comments:''}],trims:[{type:'Button',supplier:'YKK',colour:'Antique Brass',size:'17mm',status:'approved',lead:'14'},{type:'Zip',supplier:'YKK',colour:'Antique Brass',size:'#5 Metal',status:'approved',lead:'14'},{type:'Rivets',supplier:'Coats',colour:'Antique Brass',size:'10mm',status:'ordered',lead:'21'},{type:'Patch',supplier:'TBC',colour:'PU Tan',size:'5×8cm',status:'pending',lead:'28'}],washes:[{name:'Mid Stone Wash',code:'WSH-MID-02',type:'Stone Wash',shade:'Mid',laundry:'KZN Laundry',status:'approved',notes:''},{name:'Bleach Spray',code:'WSH-BLH-01',type:'Bleach Wash',shade:'Light',laundry:'KZN Laundry',status:'pending',notes:''}],gal3d:[],galMain:[],notes3d:'3D ref: GD-SLIM-2025. Fit model: 7-8yr.',notesGen:'Buyer presentation: 14 March 2026.'},
+    {id:2,no:'BD-JN-003',name:'Boys Cargo Jean',custId:2,buyer:'Bongiwe Dlamini',season:'AW 2026',cat:'Boys Denim',status:'pending',price:'R110',moq:'2000',designer:'Thabo K',img:null,progress:40,specs:clone(DS),milestones:[{stage:'Design Brief',date:'2026-01-20',status:'done',owner:'Thabo K',notes:''},{stage:'Fabric Sourcing',date:'2026-02-10',status:'done',owner:'Suren N',notes:''},{stage:'Proto Sample',date:'2026-03-01',status:'overdue',owner:'Sample Room',notes:'Delayed — fabric late'},{stage:'1st Fit Sample',date:'2026-04-01',status:'upcoming',owner:'Suren N',notes:''}],samples:[],trims:[{type:'Button',supplier:'YKK',colour:'Matt Black',size:'17mm',status:'pending',lead:'21'}],washes:[{name:'Dark Indigo',code:'WSH-IND-05',type:'Indigo',shade:'Dark',laundry:'KZN Laundry',status:'pending',notes:''}],gal3d:[],galMain:[],notes3d:'',notesGen:'PEP buyer: Bongiwe. Target shelf: July 2026.'},
+    {id:3,no:'GD-SD-001',name:'Girls Denim Shirt Dress',custId:3,buyer:'Kirsten van der Merwe',season:'SS 2027',cat:'Girls Denim',status:'active',price:'R145',moq:'500',designer:'Priya M',img:null,progress:20,specs:clone(DS),milestones:[{stage:'Design Brief',date:'2026-04-01',status:'done',owner:'Priya M',notes:''},{stage:'Fabric Sourcing',date:'2026-05-15',status:'active',owner:'Fatima A',notes:''},{stage:'Proto Sample',date:'2026-07-01',status:'upcoming',owner:'Sample Room',notes:''}],samples:[],trims:[],washes:[{name:'Light Wash',code:'WSH-LT-01',type:'Stone Wash',shade:'Light',laundry:'TBC',status:'pending',notes:''}],gal3d:[],galMain:[],notes3d:'',notesGen:'Costing done. Priced at R145+.'},
+    {id:4,no:'GD-JN-002',name:'Girls Straight Leg Jean',custId:1,buyer:'Taryn Botha',season:'SS 2027',cat:'Girls Denim',status:'active',price:'R130',moq:'800',designer:'Priya M',img:null,progress:15,specs:clone(DS),milestones:[{stage:'Design Brief',date:'2026-05-01',status:'done',owner:'Priya M',notes:''},{stage:'Fabric Sourcing',date:'2026-06-01',status:'upcoming',owner:'Suren N',notes:''}],samples:[],trims:[],washes:[],gal3d:[],galMain:[],notes3d:'',notesGen:'SS27 new entry for Ackermans range.'}
+  ];
+  enquiries=[
+    {id:101,ref:'ENQ-001',subject:'Price query — Girls Skinny Jean AW26',type:'Price Query',custId:1,buyer:'Nalini Govender',styleId:1,priority:'high',date:'2026-06-10',channel:'WhatsApp',status:'open',detail:'Nalini asking for final landed cost on GD-JN-001 for AW26 order. She needs the breakdown including CMT, fabric, trims, and wash.',assigned:'Rajan P',response:'Acknowledged via WhatsApp. Costing to be sent by 13 June.',followups:[{date:'2026-06-12',note:'Costing sent via email. Awaiting feedback.',next:'Follow up if no response by 16 June.',status:'pending'}]},
+    {id:102,ref:'ENQ-002',subject:'Sample request — Boys Cargo Jean proto',type:'Sample Request',custId:2,buyer:'Bongiwe Dlamini',styleId:2,priority:'medium',date:'2026-06-15',channel:'Email',status:'pending',detail:'Bongiwe requesting ETA on the 1st proto sample for BD-JN-003. PEP range presentation is on 10 July.',assigned:'Suren N',response:'Proto delayed due to fabric. New ETA: end of June.',followups:[]},
+    {id:103,ref:'ENQ-003',subject:'Wash approval — Girls Shirt Dress light wash',type:'Fabric / Wash Query',custId:3,buyer:'Kirsten van der Merwe',styleId:3,priority:'medium',date:'2026-06-18',channel:'Teams / Zoom',status:'new',detail:'Kirsten wants to review lab dip options for the light wash on GD-SD-001 before approving.',assigned:'Priya M',response:'',followups:[]}
+  ];
+}
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function gid(id){return document.getElementById(id);}
+function gv(id){var el=gid(id);return el?el.value:'';}
+function sv(id,v){var el=gid(id);if(el)el.value=v;}
+function html(id,h){var el=gid(id);if(el)el.innerHTML=h;}
+function show(id){var el=gid(id);if(el)el.style.display='block';}
+function hide(id){var el=gid(id);if(el)el.style.display='none';}
+function fmtDate(d){if(!d)return '—';var p=d.split('-'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return parseInt(p[2])+' '+M[parseInt(p[1])-1]+' '+p[0];}
+function avColor(name){return AV[Math.abs((name||'').split('').reduce(function(a,c){return a+c.charCodeAt(0);},0))%AV.length];}
+function avInit(name){return (name||'?').split(' ').map(function(w){return w[0]||'';}).join('').slice(0,2).toUpperCase();}
+function today(){return new Date().toISOString().split('T')[0];}
+function getCust(id){return customers.find(function(c){return c.id===id;});}
+function getStyle(id){return styles.find(function(s){return s.id===id;});}
+function getEnq(id){return enquiries.find(function(e){return e.id===id;});}
+function allBuyers(){var r=[];customers.forEach(function(c){(c.buyers||[]).forEach(function(b){r.push({b:b,c:c});});});return r;}
+
+// ── NOTIFICATION ──────────────────────────────────────────────────────────────
+var _nt;
+function notify(msg){
+  var el=gid('notif');
+  if(!el){el=document.createElement('div');el.id='notif';el.style.cssText='position:fixed;bottom:22px;right:22px;background:var(--denim);color:#fff;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.25);z-index:9999;border-left:4px solid var(--lime);transition:opacity .3s;';document.body.appendChild(el);}
+  el.textContent=msg;el.style.opacity='1';
+  clearTimeout(_nt);_nt=setTimeout(function(){el.style.opacity='0';},3200);
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+var VIEW_TITLES={dashboard:'Dashboard',styles:'All Styles',detail:'Style Detail',customers:'Customers & Buyers',critpath:'Critical Path',samples:'Sample Log',trims:'Trims Library',enquiries:'All Enquiries','new-enq':'New Enquiry','buyers-db':'Buyers Database',techpack:'Tech Pack Upload',photo:'Photo Analysis',settings:'Google Sheets Setup'};
+
+function nav(v){
+  document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
+  document.querySelectorAll('.sb-item').forEach(function(el){el.classList.remove('active');});
+  var el=gid('view-'+v);if(el)el.classList.add('active');
+  var ni=document.querySelector('.sb-item[data-view="'+v+'"]');if(ni)ni.classList.add('active');
+  gid('page-title').textContent=VIEW_TITLES[v]||v;
+  var enqBtn=gid('btn-new-enq');
+  if(enqBtn)enqBtn.style.display=(v==='enquiries'||v==='new-enq')?'inline-flex':'none';
+  var gs=gid('global-search');if(gs)gs.value='';
+  if(v==='dashboard')renderDash();
+  if(v==='styles')renderStylesGrid();
+  if(v==='customers')renderCustomers();
+  if(v==='critpath')renderCPAll();
+  if(v==='samples')renderSamplesAll();
+  if(v==='trims')renderTrimsAll();
+  if(v==='enquiries')renderEnquiries();
+  if(v==='new-enq')prepNeq();
+  if(v==='buyers-db')renderBDB();
+  if(v==='techpack')tpReset();
+  if(v==='photo'){paReset();paPopulate();}
+}
+
+function goBack(){curStyleId=null;nav(prevView);}
+function onSearch(q){if(document.querySelector('#view-styles.active'))renderStylesGrid(styleFilter,q.toLowerCase());}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+function renderDash(){
+  var act=styles.filter(function(s){return s.status==='active';}).length;
+  var pnd=styles.filter(function(s){return s.status==='pending';}).length;
+  var apv=styles.filter(function(s){return s.status==='approved';}).length;
+  var ovd=styles.reduce(function(a,s){return a+s.milestones.filter(function(m){return m.status==='overdue';}).length;},0);
+  sv('s-active',act);sv('s-pending',pnd);sv('s-approved',apv);sv('s-overdue',ovd);
+  updateBadges();
+  var h='';
+  customers.forEach(function(cust){
+    var cs=styles.filter(function(s){return s.custId===cust.id;});
+    if(!cs.length)return;
+    var byB={};cs.forEach(function(s){var k=s.buyer||'Unassigned';if(!byB[k])byB[k]=[];byB[k].push(s);});
+    var actC=cs.filter(function(s){return s.status==='active';}).length;
+    var ovdC=cs.reduce(function(a,s){return a+s.milestones.filter(function(m){return m.status==='overdue';}).length;},0);
+    var bSects='';
+    Object.keys(byB).forEach(function(bn){
+      var bStyles=byB[bn];
+      var buyer=cust.buyers&&cust.buyers.find(function(b){return b.name===bn;});
+      var col=avColor(bn);var init=avInit(bn);
+      var rows=bStyles.map(function(s){
+        var segs=Array.from({length:Math.max(s.milestones.length,6)},function(_,i){var m=s.milestones[i];return '<div class="pip-seg '+(m?m.status:'upcoming')+'"></div>';}).join('');
+        return '<div class="style-mini-row" onclick="openDetail('+s.id+')"><div class="smi-no">'+s.no+'</div><div class="smi-name">'+s.name+'<div class="smi-meta">'+s.season+' · '+s.cat+'</div></div><span class="sbadge '+SBL[s.status]+'" style="font-size:9px;padding:2px 7px;">'+STL[s.status]+'</span><div class="smi-pip">'+segs+'</div><div class="smi-pct">'+s.progress+'%</div></div>';
+      }).join('');
+      bSects+='<div class="buyer-section"><div class="buyer-head"><div class="b-avatar" style="background:'+col+';">'+init+'</div><div><div class="b-name">'+bn+'</div><div class="b-role">'+(buyer?buyer.role:'Buyer')+'</div></div><div class="b-links">'+(buyer&&buyer.phone?'<a class="b-link" href="tel:'+buyer.phone+'">📞 Call</a>':'')+(buyer&&buyer.email?'<a class="b-link" href="mailto:'+buyer.email+'">✉️ Email</a>':'')+(buyer&&buyer.wa?'<a class="b-link" href="https://wa.me/'+buyer.wa.replace(/\D/g,'')+'" target="_blank">💬 WA</a>':'')+'</div></div><div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--g400);margin-bottom:7px;">'+bStyles.length+' style'+(bStyles.length!==1?'s':'')+' assigned</div>'+rows+'</div>';
+    });
+    h+='<div class="cust-block"><div class="cust-block-hdr"><div class="cust-logo">'+(CL[cust.name]||'🏢')+'</div><div class="cust-hdr-info"><div class="cust-hdr-name">'+cust.name+'</div><div class="cust-hdr-sub">'+cust.type+' · Account Mgr: '+cust.acct+'</div></div><div class="cust-stats"><div class="cst"><div class="cst-val">'+cs.length+'</div><div class="cst-lbl">Styles</div></div><div class="cst"><div class="cst-val">'+actC+'</div><div class="cst-lbl">Active</div></div><div class="cst"><div class="cst-val" style="'+(ovdC?'color:var(--danger)':'')+'">'+ovdC+'</div><div class="cst-lbl">Overdue</div></div></div><button class="btn btn-outline btn-sm" style="color:var(--lime);border-color:rgba(164,202,57,.4);" onclick="nav(\'customers\')">Details →</button></div><div class="cust-block-body">'+bSects+'</div></div>';
+  });
+  if(!h)h='<div class="empty"><div class="ei">🏢</div><h3>No customers yet</h3><p style="font-size:13px;margin-top:5px;">Add a customer, then create styles.</p><button class="btn btn-primary" style="margin-top:14px;" onclick="prepCustomerModal();openModal(\'modal-customer\')">＋ Add Customer</button></div>';
+  html('dash-body',h);
+}
+
+function updateBadges(){
+  var openEnq=enquiries.filter(function(e){return e.status!=='closed';}).length;
+  var el=gid('bdg-enq');if(el)el.textContent=openEnq;
+  var sel=gid('bdg-styles');if(sel)sel.textContent=styles.length;
+  var cel=gid('bdg-custs');if(cel)cel.textContent=customers.length;
+  var bel=gid('bdg-buyers');if(bel)bel.textContent=allBuyers().length;
+}
+
+// ── STYLES GRID ───────────────────────────────────────────────────────────────
+function renderStylesGrid(filter,search,custId){
+  filter=filter||styleFilter;
+  var list=styles.slice();
+  if(filter!=='all')list=list.filter(function(s){return s.status===filter;});
+  if(search)list=list.filter(function(s){var c=getCust(s.custId);return s.name.toLowerCase().includes(search)||s.no.toLowerCase().includes(search)||(c&&c.name.toLowerCase().includes(search));});
+  if(custId)list=list.filter(function(s){return s.custId===custId;});
+  gid('styles-empty').style.display=list.length?'none':'block';
+  html('styles-grid',list.map(function(s){
+    var c=getCust(s.custId);
+    var segs=Array.from({length:Math.max(s.milestones.length,6)},function(_,i){var m=s.milestones[i];return '<div class="pip-seg '+(m?m.status:'upcoming')+'"></div>';}).join('');
+    var img=s.img?'<img src="'+s.img+'" alt="">':'<span style="font-size:44px;opacity:.2;">👖</span>';
+    return '<div class="style-card" onclick="openDetail('+s.id+')"><div class="sc-img">'+img+'<span class="sbadge '+SBL[s.status]+'">'+STL[s.status]+'</span></div><div class="sc-body"><div class="sc-no">'+s.no+'</div><div class="sc-name">'+s.name+'</div><div class="sc-cust">'+(c?c.name:'—')+' · '+s.season+'</div><div class="sc-buyer">'+(s.buyer?'👤 '+s.buyer:'')+'</div><div class="sc-pip">'+segs+'</div><div class="sc-meta"><span>📐 '+s.cat+'</span><span>💰 '+s.price+'</span><span>🧪 '+s.samples.length+' sample'+(s.samples.length!==1?'s':'')+'</span></div></div></div>';
+  }).join(''));
+}
+
+function filterStyles(f,el){
+  styleFilter=f;
+  document.querySelectorAll('#view-styles .chip').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+  renderStylesGrid(f);
+}
+
+// ── STYLE DETAIL ──────────────────────────────────────────────────────────────
+function openDetail(id){
+  prevView=document.querySelector('.view.active')&&document.querySelector('.view.active').id.replace('view-','')||'dashboard';
+  curStyleId=id;
+  var s=getStyle(id);if(!s)return;
+  var c=getCust(s.custId);
+  html('d-no',s.no);html('d-name',s.name);
+  html('d-cust',c?c.name:'—');html('d-season',s.season);html('d-cat',s.cat);
+  html('d-price',s.price);html('d-moq',s.moq+' units');html('d-designer',s.designer);
+  html('d-status-wrap','<span class="sbadge '+SBL[s.status]+'" style="display:inline-block;">'+STL[s.status]+'</span>');
+  var buyer=c&&c.buyers?c.buyers.find(function(b){return b.name===s.buyer;}):null;
+  html('d-buyer-badge',s.buyer?'<div class="buyer-badge"><span style="font-size:17px;">👤</span><div><div class="bb-name">'+s.buyer+'</div><div class="bb-role">'+(buyer?buyer.role:'Buyer')+' — '+(c?c.name:'')+'</div></div>'+(buyer&&buyer.phone?'<a class="bb-link" href="tel:'+buyer.phone+'">📞</a>':'')+(buyer&&buyer.email?'<a class="bb-link" href="mailto:'+buyer.email+'">✉️</a>':'')+(buyer&&buyer.wa?'<a class="bb-link" href="https://wa.me/'+buyer.wa.replace(/\D/g,'')+'" target="_blank">💬</a>':'')+'</div>':'');
+  gid('d-prog').style.width=s.progress+'%';html('d-prog-pct',s.progress+'%');
+  html('d-img-inner',s.img?'<img src="'+s.img+'" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">':'<span style="font-size:60px;opacity:.2;">👖</span>');
+  renderSpecs(s);renderCPDetail(s);renderSampDetail(s);renderTrimDetail(s);renderWashDetail(s);renderGallery(s);
+  sv('notes-3d',s.notes3d||'');sv('notes-general',s.notesGen||'');
+  document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  gid('tab-specs').classList.add('active');document.querySelectorAll('.tab')[0].classList.add('active');
+  nav('detail');
+  gid('page-title').textContent=s.no+' — '+s.name;
+}
+
+function switchTab(id,el){
+  document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  var tp=gid('tab-'+id);if(tp)tp.classList.add('active');
+  el.classList.add('active');
+  if(id==='cost'){var s=getStyle(curStyleId);if(s)renderCostTab(s);}
+}
+
+function renderSpecs(s){
+  function rows(arr){return (arr||[]).map(function(r){return '<div class="spec-row"><span class="spec-key">'+r[0]+'</span><input class="spec-val-input" value="'+r[1]+'"></div>';}).join('');}
+  html('sp-construction',rows(s.specs.construction));
+  html('sp-fabric',rows(s.specs.fabric));
+  html('sp-measurements',rows(s.specs.measurements));
+}
+
+function renderCPDetail(s){
+  var ic={done:'✅',active:'⏳',upcoming:'○',overdue:'🔴'};
+  html('cp-detail',(s.milestones||[]).map(function(m){return '<div class="ms-row"><div class="ms-dot '+m.status+'">'+(ic[m.status]||'○')+'</div><div class="ms-info"><div class="ms-stage">'+m.stage+'</div><div class="ms-sub">'+m.owner+(m.notes?' · '+m.notes:'')+'</div></div><div class="ms-right"><div class="ms-date">'+fmtDate(m.date)+'</div><span class="status-tag st-'+m.status+'">'+m.status.charAt(0).toUpperCase()+m.status.slice(1)+'</span></div></div>';}).join('')||'<div class="empty" style="padding:30px;"><div class="ei" style="font-size:32px;">📅</div><h3>No milestones yet</h3></div>');
+}
+
+function renderSampDetail(s){
+  var sc={approved:'st-done',pending:'st-active',comments:'st-active',rejected:'st-overdue'};
+  html('samp-tbody',(s.samples||[]).map(function(sm){return '<tr><td>'+sm.round+'</td><td>'+sm.type+'</td><td>'+fmtDate(sm.sent)+'</td><td>'+(sm.recv?fmtDate(sm.recv):'—')+'</td><td><span class="status-tag '+(sc[sm.result]||'')+'">'+sm.result+'</span></td><td style="font-size:12px;color:var(--g400);">'+(sm.comments||'—')+'</td></tr>';}).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--g400);padding:20px;">No samples logged yet</td></tr>');
+}
+
+function renderTrimDetail(s){
+  var sc={approved:'st-done',ordered:'st-active',received:'st-done',pending:''};
+  html('trim-detail',(s.trims||[]).map(function(t){return '<div class="trim-card"><div class="trim-icon">'+(ICONS[t.type]||'📦')+'</div><div class="trim-name">'+t.type+'</div><div class="trim-detail">'+t.colour+' · '+t.size+'</div><div class="trim-detail">'+t.supplier+'</div><div style="margin-top:7px;"><span class="status-tag '+(sc[t.status]||'')+'">'+t.status+'</span></div></div>';}).join('')||'<div style="color:var(--g400);font-size:13px;">No trims added yet</div>');
+}
+
+function renderWashDetail(s){
+  html('wash-detail',(s.washes||[]).map(function(w){return '<div class="wash-card"><div class="wash-swatch" style="background:'+(WC[w.shade]||'#7a98b8')+';">'+w.shade+'</div><div class="wash-info"><div class="wash-name">'+w.name+'</div><div class="wash-code">'+w.code+' · '+w.type+' · '+w.laundry+'</div><div style="margin-top:7px;"><span class="status-tag '+(w.status==='approved'?'st-done':'')+'">'+w.status+'</span></div></div></div>';}).join('')||'<div style="color:var(--g400);font-size:13px;">No wash specs yet</div>');
+}
+
+function renderGallery(s){
+  function mk(items,elId,key){
+    var imgs=(items||[]).map(function(u,i){return '<div class="gal-item"><img src="'+u+'"><div class="gal-label">Image '+(i+1)+'</div></div>';}).join('');
+    html(elId,imgs+'<div class="gal-item gal-add" style="display:flex;" onclick="document.getElementById(\'inp-gal-'+key+'\').click()"><span style="font-size:26px;">＋</span><span>Add</span></div>');
+  }
+  mk(s.galMain,'gal-main','main');mk(s.gal3d,'gal-3d','3d');
+}
+
+function triggerMainImg(){gid('inp-main-img').click();}
+function onMainImg(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var s=getStyle(curStyleId);if(s){s.img=e.target.result;html('d-img-inner','<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">');}};r.readAsDataURL(f);}
+function onGalleryImg(ev,key){var s=getStyle(curStyleId);if(!s)return;Array.from(ev.target.files).forEach(function(f){var r=new FileReader();r.onload=function(e){if(key==='3d')s.gal3d.push(e.target.result);else s.galMain.push(e.target.result);renderGallery(s);};r.readAsDataURL(f);});}
+function saveNote(type){var s=getStyle(curStyleId);if(!s)return;if(type==='3d')s.notes3d=gv('notes-3d');else s.notesGen=gv('notes-general');notify('Notes saved ✓');}
+
+// ── CUSTOMERS ─────────────────────────────────────────────────────────────────
+function renderCustomers(){
+  updateBadges();
+  if(!customers.length){html('cust-grid','');gid('cust-empty').style.display='block';return;}
+  gid('cust-empty').style.display='none';
+  html('cust-grid',customers.map(function(c){
+    var cs=styles.filter(function(s){return s.custId===c.id;});
+    var act=cs.filter(function(s){return s.status==='active';}).length;
+    var apv=cs.filter(function(s){return s.status==='approved';}).length;
+    var bHtml=(c.buyers||[]).map(function(b,i){
+      var col=AV[i%AV.length];var init=avInit(b.name);
+      return '<div class="buyer-pill"><div class="bp-av" style="background:'+col+';">'+init+'</div><div style="flex:1;"><div class="bp-name">'+b.name+'</div><div class="bp-role">'+b.role+'</div><div class="bp-chips">'+(b.phone?'<a class="bp-chip" href="tel:'+b.phone+'">📞 '+b.phone+'</a>':'')+(b.email?'<a class="bp-chip" href="mailto:'+b.email+'">✉️ '+b.email+'</a>':'')+(b.wa?'<a class="bp-chip" href="https://wa.me/'+b.wa.replace(/\D/g,'')+'" target="_blank">💬 WhatsApp</a>':'')+'</div></div></div>';
+    }).join('');
+    return '<div class="cust-card"><div class="cc-hdr"><div class="cc-logo">'+(CL[c.name]||'🏢')+'</div><div><div class="cc-name">'+c.name+'</div><div class="cc-type">'+c.type+'</div></div></div><div class="cc-stats"><div class="ccs"><div class="ccs-val">'+cs.length+'</div><div class="ccs-lbl">Styles</div></div><div class="ccs"><div class="ccs-val">'+act+'</div><div class="ccs-lbl">Active</div></div><div class="ccs"><div class="ccs-val">'+apv+'</div><div class="ccs-lbl">Approved</div></div><div class="ccs"><div class="ccs-val">'+(c.buyers?c.buyers.length:0)+'</div><div class="ccs-lbl">Buyers</div></div></div><div class="cc-info">'+(c.address?'<div class="cc-info-row"><span>📍</span>'+c.address+'</div>':'')+(c.phone?'<div class="cc-info-row"><span>📞</span><a href="tel:'+c.phone+'">'+c.phone+'</a></div>':'')+(c.email?'<div class="cc-info-row"><span>✉️</span><a href="mailto:'+c.email+'">'+c.email+'</a></div>':'')+(c.acct?'<div class="cc-info-row"><span>👤</span>Acct Mgr: <strong style="margin-left:3px;">'+c.acct+'</strong></div>':'')+(c.notes?'<div class="cc-info-row" style="font-style:italic;color:var(--g400);">💬 '+c.notes+'</div>':'')+'</div>'+(bHtml?'<div class="cc-buyers"><div class="cc-buyers-title">Buyers &amp; Contacts</div>'+bHtml+'</div>':'')+'<div class="cc-foot"><button class="btn btn-outline btn-sm" onclick="showCustStyles('+c.id+')">👖 Styles ('+cs.length+')</button><button class="btn btn-primary btn-sm" onclick="prepStyleModal('+c.id+');openModal(\'modal-style\')">＋ Style</button></div></div>';
+  }).join(''));
+}
+
+function showCustStyles(id){styleFilter='all';nav('styles');renderStylesGrid('all',null,id);}
+
+// ── CRIT PATH ALL ─────────────────────────────────────────────────────────────
+function renderCPAll(){
+  var ovd=styles.reduce(function(a,s){return a+s.milestones.filter(function(m){return m.status==='overdue';}).length;},0);
+  var al=gid('cp-alert');if(al){if(ovd){al.style.display='flex';al.textContent='⚠️ '+ovd+' milestone'+(ovd!==1?'s':'')+' overdue — action required';}else al.style.display='none';}
+  html('cp-all',styles.map(function(s){
+    var c=getCust(s.custId);var segs=s.milestones.map(function(m){return '<div class="pip-seg '+m.status+'" title="'+m.stage+'"></div>';}).join('');
+    var done=s.milestones.filter(function(m){return m.status==='done';}).length;
+    return '<div style="background:#fff;border-radius:9px;border:1px solid var(--g200);padding:14px 18px;margin-bottom:10px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;"><div><div style="font-size:10px;font-weight:700;color:var(--lime-dark);text-transform:uppercase;">'+s.no+'</div><div style="font-family:\'Space Grotesk\',sans-serif;font-size:14px;font-weight:700;color:var(--denim);">'+s.name+'</div><div style="font-size:12px;color:var(--g400);">'+(c?c.name:'')+' · '+(s.buyer?'Buyer: '+s.buyer:'')+' · '+s.season+'</div></div><button class="btn btn-outline btn-sm" onclick="openDetail('+s.id+')">View →</button></div><div class="sc-pip" style="margin:0;">'+segs+'</div><div style="font-size:11px;color:var(--g400);margin-top:4px;">'+done+' / '+s.milestones.length+' complete · '+s.progress+'%</div></div>';
+  }).join('')||'<div class="empty"><div class="ei">📅</div><h3>No developments yet</h3></div>');
+}
+
+// ── SAMPLES ALL ───────────────────────────────────────────────────────────────
+function renderSamplesAll(){
+  var sc={approved:'st-done',pending:'st-active',comments:'st-active',rejected:'st-overdue'};
+  var rows=styles.reduce(function(acc,s){var c=getCust(s.custId);(s.samples||[]).forEach(function(sm){acc+='<tr><td><span style="font-size:10px;font-weight:700;color:var(--lime-dark);">'+s.no+'</span></td><td style="cursor:pointer;font-weight:600;color:var(--denim);" onclick="openDetail('+s.id+')">'+s.name+'</td><td>'+(c?c.name:'—')+'</td><td>'+(s.buyer||'—')+'</td><td>'+sm.round+'</td><td>'+sm.type+'</td><td>'+fmtDate(sm.sent)+'</td><td><span class="status-tag '+(sc[sm.result]||'')+'">'+sm.result+'</span></td></tr>';});return acc;},'');
+  html('samp-all-tbody',rows||'<tr><td colspan="8" style="text-align:center;color:var(--g400);padding:20px;">No samples logged</td></tr>');
+}
+
+// ── TRIMS ALL ─────────────────────────────────────────────────────────────────
+function renderTrimsAll(){
+  var sc={approved:'st-done',ordered:'st-active',received:'st-done',pending:''};
+  var all=styles.reduce(function(acc,s){(s.trims||[]).forEach(function(t){acc.push(Object.assign({},t,{sno:s.no}));});return acc;},[]);
+  html('trims-all',all.map(function(t){return '<div class="trim-card"><div class="trim-icon">'+(ICONS[t.type]||'📦')+'</div><div class="trim-name">'+t.type+'</div><div class="trim-detail">'+t.colour+' · '+t.size+'</div><div class="trim-detail">'+t.supplier+'</div><div class="trim-detail" style="color:var(--lime-dark);font-weight:600;margin-top:3px;">'+t.sno+'</div><div style="margin-top:7px;"><span class="status-tag '+(sc[t.status]||'')+'">'+t.status+'</span></div></div>';}).join('')||'<div class="empty"><div class="ei">🔩</div><h3>No trims yet</h3></div>');
+}
+
+// ── ENQUIRIES ─────────────────────────────────────────────────────────────────
+function renderEnquiries(filter,search){
+  filter=filter||enqFilter;
+  var list=enquiries.slice();
+  if(filter!=='all')list=list.filter(function(e){return e.status===filter;});
+  if(search){var q=search.toLowerCase();list=list.filter(function(e){var c=getCust(e.custId);return e.subject.toLowerCase().includes(q)||e.ref.toLowerCase().includes(q)||(c&&c.name.toLowerCase().includes(q))||(e.buyer&&e.buyer.toLowerCase().includes(q))||e.detail.toLowerCase().includes(q);});}
+  var nw=enquiries.filter(function(e){return e.status==='new';}).length;
+  var op=enquiries.filter(function(e){return e.status==='open';}).length;
+  var pn=enquiries.filter(function(e){return e.status==='pending';}).length;
+  var cl=enquiries.filter(function(e){return e.status==='closed';}).length;
+  sv('es-new',nw);sv('es-open',op);sv('es-pending',pn);sv('es-closed',cl);
+  updateBadges();
+  gid('enq-empty').style.display=list.length?'none':'block';
+  html('enq-grid',list.map(function(e){
+    var c=getCust(e.custId);var st=getStyle(e.styleId);
+    var lfu=e.followups&&e.followups.length?e.followups[e.followups.length-1]:null;
+    return '<div class="enq-card" onclick="viewEnq('+e.id+')"><div class="enq-card-hdr"><div class="enq-prio '+e.priority+'"></div><div style="flex:1;"><div class="enq-ref">'+e.ref+' · '+e.type+'</div><div class="enq-subject">'+e.subject+'</div></div><span class="enq-status-tag '+ENQ_SBL[e.status]+'">'+ENQ_STL[e.status]+'</span></div><div class="enq-card-body"><div class="enq-meta">🏢 '+(c?c.name:'—')+' &nbsp;·&nbsp; 👤 '+(e.buyer||'—')+'</div>'+(st?'<div class="enq-meta" style="margin-top:2px;">👖 '+st.no+' — '+st.name+'</div>':'')+'<div class="enq-meta" style="margin-top:2px;">'+(CH_IC[e.channel]||'📋')+' '+e.channel+' &nbsp;·&nbsp; 📅 '+fmtDate(e.date)+' &nbsp;·&nbsp; 👤 '+e.assigned+'</div><div class="enq-desc">'+e.detail.slice(0,130)+(e.detail.length>130?'…':'')+'</div>'+(lfu?'<div style="margin-top:7px;font-size:11px;color:var(--g400);">💬 Last: '+fmtDate(lfu.date)+' — '+lfu.note.slice(0,60)+'…</div>':'')+'</div><div class="enq-card-foot"><span style="font-size:11px;color:var(--g400);">'+e.followups.length+' follow-up'+(e.followups.length!==1?'s':'')+'</span><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();quickClose('+e.id+')">✓ Close</button><button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openFollowUpFor('+e.id+')">+ Follow-up</button></div></div></div>';
+  }).join(''));
+}
+
+function filterEnq(f,el){enqFilter=f;document.querySelectorAll('#view-enquiries .chip').forEach(function(c){c.classList.remove('active');});el.classList.add('active');renderEnquiries(f);}
+function searchEnq(v){renderEnquiries(enqFilter,v);}
+
+function viewEnq(id){
+  curEnqId=id;var e=getEnq(id);if(!e)return;
+  var c=getCust(e.custId);var st=getStyle(e.styleId);
+  gid('enq-detail-title').textContent=e.ref+' — '+e.subject;
+  var fuHtml=(e.followups||[]).map(function(fu,i){return '<div style="padding:11px;background:var(--off);border-radius:7px;margin-bottom:7px;border-left:3px solid var(--lime);"><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:11px;font-weight:700;color:var(--denim);">Follow-up #'+(i+1)+' — '+fmtDate(fu.date)+'</span>'+(fu.status?'<span class="enq-status-tag '+ENQ_SBL[fu.status]+'">'+ENQ_STL[fu.status]+'</span>':'')+'</div><div style="font-size:13px;color:var(--g800);">'+fu.note+'</div>'+(fu.next?'<div style="font-size:11px;color:var(--g400);margin-top:5px;">→ Next: '+fu.next+'</div>':'')+'</div>';}).join('');
+  var grid='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px;">';
+  [[' Customer',c?c.name:'—'],[' Buyer',e.buyer||'—'],[' Style',st?st.no+' — '+st.name:'Not style-specific'],[' Type',e.type],[' Channel',(CH_IC[e.channel]||'')+ ' '+e.channel],[' Date',fmtDate(e.date)],[' Priority',e.priority.charAt(0).toUpperCase()+e.priority.slice(1)],[' Assigned',e.assigned],[' Status','<span class="enq-status-tag '+ENQ_SBL[e.status]+'">'+ENQ_STL[e.status]+'</span>']].forEach(function(r){grid+='<div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--g400);letter-spacing:.06em;">'+r[0]+'</div><div style="font-size:13px;font-weight:600;color:var(--denim);margin-top:3px;">'+r[1]+'</div></div>';});grid+='</div>';
+  html('enq-detail-body',grid+'<div style="margin-bottom:14px;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--g400);margin-bottom:7px;">Enquiry Details</div><div style="background:var(--off);border-radius:7px;padding:13px;font-size:13px;line-height:1.6;border-left:3px solid var(--denim);">'+e.detail+'</div></div>'+(e.response?'<div style="margin-bottom:14px;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--g400);margin-bottom:7px;">Initial Response</div><div style="background:rgba(164,202,57,.08);border-radius:7px;padding:13px;font-size:13px;line-height:1.6;border-left:3px solid var(--lime);">'+e.response+'</div></div>':'')+'<div><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--g400);margin-bottom:7px;">Follow-up Log</div>'+(fuHtml||'<div style="color:var(--g400);font-size:13px;padding:8px 0;">No follow-ups yet.</div>')+'</div>');
+  openModal('modal-enq-detail');
+}
+
+function quickClose(id){var e=getEnq(id);if(e){e.status='closed';renderEnquiries();notify('Enquiry closed');}}
+
+function openFollowUp(){closeModal('modal-enq-detail');openFollowUpFor(curEnqId);}
+function openFollowUpFor(id){curEnqId=id;sv('fu-date',today());sv('fu-note','');sv('fu-next','');sv('fu-status','');openModal('modal-followup');}
+
+function saveFollowUp(){
+  var e=getEnq(curEnqId);if(!e)return;
+  var note=gv('fu-note');if(!note){notify('Please enter a note');return;}
+  var ns=gv('fu-status');
+  e.followups.push({date:gv('fu-date'),note:note,next:gv('fu-next'),status:ns||null});
+  if(ns)e.status=ns;
+  closeModal('modal-followup');renderEnquiries();updateBadges();
+  notify('Follow-up saved ✓');
+  viewEnq(curEnqId);
+  gsAfterSaveEnquiry();
+}
+
+// ── BUYERS DATABASE ───────────────────────────────────────────────────────────
+function renderBDB(){
+  updateBadges();
+  var all=allBuyers();
+  // Customer filter chips
+  html('bdb-cust-filters','<div class="chip active" onclick="bdbFilter(null,this)">All Customers</div>'+customers.map(function(c){return '<div class="chip" onclick="bdbFilter('+c.id+',this)">'+(CL[c.name]||'🏢')+' '+c.name+'</div>';}).join(''));
+  renderBDBTable(all);
+}
+
+function bdbFilter(cid,el){
+  bdbCustFilter=cid;
+  document.querySelectorAll('#bdb-cust-filters .chip').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+  var all=allBuyers();if(cid)all=all.filter(function(x){return x.c.id===cid;});
+  renderBDBTable(all);
+}
+
+function filterBDB(v){
+  var q=v.toLowerCase();var all=allBuyers();
+  if(bdbCustFilter)all=all.filter(function(x){return x.c.id===bdbCustFilter;});
+  if(q)all=all.filter(function(x){return x.b.name.toLowerCase().includes(q)||(x.b.role||'').toLowerCase().includes(q)||x.c.name.toLowerCase().includes(q);});
+  renderBDBTable(all);
+}
+
+function renderBDBTable(list){
+  gid('bdb-empty').style.display=list.length?'none':'block';
+  html('bdb-tbody',list.map(function(x){
+    var b=x.b;var c=x.c;var col=avColor(b.name);var init=avInit(b.name);
+    var cnt=styles.filter(function(s){return s.custId===c.id&&s.buyer===b.name;}).length;
+    return '<tr><td><div style="display:flex;align-items:center;gap:9px;"><div class="bdb-av" style="background:'+col+';">'+init+'</div><div style="font-weight:600;color:var(--denim);">'+b.name+'</div></div></td><td style="color:var(--g600);">'+b.role+'</td><td><span style="font-weight:600;">'+(CL[c.name]||'🏢')+' '+c.name+'</span><br><span style="font-size:11px;color:var(--g400);">'+c.type+'</span></td><td>'+(b.phone?'<a class="bdb-link" href="tel:'+b.phone+'">📞 '+b.phone+'</a><br>':'')+(b.email?'<a class="bdb-link" href="mailto:'+b.email+'">✉️ '+b.email+'</a><br>':'')+(b.wa?'<a class="bdb-link" href="https://wa.me/'+b.wa.replace(/\D/g,'')+'" target="_blank">💬 WA</a>':'')+'</td><td style="text-align:center;font-family:\'Space Grotesk\',sans-serif;font-size:18px;font-weight:700;color:var(--denim);">'+cnt+'</td><td><button class="btn btn-outline btn-sm" style="margin-right:4px;" onclick="newEnqForBuyer(\''+b.name.replace(/'/g,"\\'")+'\',' +c.id+')">📩 Enquiry</button><button class="btn btn-primary btn-sm" onclick="prepStyleModal('+c.id+',\''+b.name.replace(/'/g,"\\'")+'\');openModal(\'modal-style\')">＋ Style</button></td></tr>';
+  }).join(''));
+}
+
+function newEnqForBuyer(bn,cid){
+  nav('new-enq');
+  setTimeout(function(){sv('neq-customer',cid);neqPopulateBuyer();setTimeout(function(){sv('neq-buyer',bn);},60);},60);
+}
+
+// ── MODALS ────────────────────────────────────────────────────────────────────
+function openModal(id){gid(id).classList.add('open');}
+function closeModal(id){gid(id).classList.remove('open');}
+document.addEventListener('click',function(e){if(e.target.classList.contains('modal-overlay'))e.target.classList.remove('open');});
+
+// ── CUSTOMER MODAL ────────────────────────────────────────────────────────────
+var _buyerN=0;
+function prepCustomerModal(){
+  ['cm-name','cm-address','cm-acct','cm-email','cm-phone','cm-notes'].forEach(function(id){sv(id,'');});
+  sv('cm-type','Mass Market');html('cm-buyers-list','');_buyerN=0;
+}
+function addBuyerRow(data){
+  _buyerN++;var i=_buyerN;var d=data||{};
+  var div=document.createElement('div');
+  div.id='br-'+i;div.style.cssText='background:var(--off);border-radius:7px;padding:13px;margin-bottom:9px;border:1px solid var(--g200);';
+  div.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;"><div style="font-size:12px;font-weight:700;color:var(--denim);">Buyer / Contact #'+i+'</div><button class="btn btn-ghost" onclick="document.getElementById(\'br-'+i+'\').remove()" style="color:var(--danger);">✕</button></div><div class="form-row"><div class="fg"><label>Full Name</label><input type="text" id="b'+i+'-name" value="'+(d.name||'')+'" placeholder="e.g. Nalini Govender"></div><div class="fg"><label>Role / Title</label><input type="text" id="b'+i+'-role" value="'+(d.role||'')+'" placeholder="e.g. Senior Buyer"></div></div><div class="form-row three"><div class="fg"><label>Email</label><input type="email" id="b'+i+'-email" value="'+(d.email||'')+'" placeholder="buyer@retailer.co.za"></div><div class="fg"><label>Phone</label><input type="tel" id="b'+i+'-phone" value="'+(d.phone||'')+'" placeholder="+27 82 000 0000"></div><div class="fg"><label>WhatsApp</label><input type="tel" id="b'+i+'-wa" value="'+(d.wa||'')+'" placeholder="+27 82 000 0000"></div></div>';
+  gid('cm-buyers-list').appendChild(div);
+}
+function saveCustomer(){
+  var name=gv('cm-name');if(!name){notify('Customer name required');return;}
+  var buyers=[];
+  gid('cm-buyers-list').querySelectorAll('[id^="br-"]').forEach(function(row){
+    var i=row.id.split('-')[1];var n=gv('b'+i+'-name');
+    if(n)buyers.push({name:n,role:gv('b'+i+'-role'),email:gv('b'+i+'-email'),phone:gv('b'+i+'-phone'),wa:gv('b'+i+'-wa')});
+  });
+  customers.push({id:Date.now(),name:name,type:gv('cm-type'),address:gv('cm-address'),acct:gv('cm-acct'),email:gv('cm-email'),phone:gv('cm-phone'),notes:gv('cm-notes'),buyers:buyers});
+  closeModal('modal-customer');_buyerN=0;
+  updateBadges();renderCustomers();renderDash();
+  notify('Customer saved: '+name);
+  gsAfterSaveCustomer();
+}
+
+// ── STYLE MODAL ───────────────────────────────────────────────────────────────
+function prepStyleModal(custId,buyerName){
+  ['sm-no','sm-name','sm-designer','sm-price','sm-moq','sm-desc'].forEach(function(id){sv(id,'');});
+  sv('sm-status','active');sv('sm-season','AW 2026');sv('sm-cat','Girls Denim');
+  var sel=gid('sm-cust');sel.innerHTML='<option value="">Select customer…</option>'+customers.map(function(c){return '<option value="'+c.id+'">'+c.name+'</option>';}).join('');
+  gid('sm-buyer').innerHTML='<option value="">Select buyer…</option>';
+  if(custId){sv('sm-cust',custId);smPopulateBuyer();if(buyerName)setTimeout(function(){sv('sm-buyer',buyerName);},60);}
+}
+function smPopulateBuyer(){
+  var cid=parseInt(gv('sm-cust'));var c=getCust(cid);
+  var sel=gid('sm-buyer');sel.innerHTML='<option value="">Select buyer…</option>';
+  if(c&&c.buyers)c.buyers.forEach(function(b){var o=document.createElement('option');o.value=b.name;o.textContent=b.name+' — '+b.role;sel.appendChild(o);});
+}
+function saveStyle(){
+  var name=gv('sm-name')||'Untitled Style';
+  var cid=parseInt(gv('sm-cust'))||null;
+  var s={id:Date.now(),no:gv('sm-no')||('STY-'+(styles.length+1).toString().padStart(3,'0')),name:name,custId:cid,buyer:gv('sm-buyer')||'',season:gv('sm-season'),cat:gv('sm-cat'),status:gv('sm-status'),price:'R'+(gv('sm-price')||'0'),moq:gv('sm-moq')||'0',designer:gv('sm-designer')||'—',img:null,progress:5,specs:clone(DS),milestones:[],samples:[],trims:[],washes:[],gal3d:[],galMain:[],notes3d:'',notesGen:''};
+  styles.unshift(s);closeModal('modal-style');
+  updateBadges();renderDash();renderStylesGrid();
+  openDetail(s.id);notify('Style created: '+s.no);
+  gsAfterSaveStyle();
+}
+
+// ── SAMPLE / TRIM / WASH / MILESTONE SAVE ────────────────────────────────────
+function saveSample(){var s=getStyle(curStyleId);if(!s)return;s.samples.push({round:gv('samp-round'),type:gv('samp-type'),sent:gv('samp-sent'),recv:gv('samp-recv'),result:gv('samp-result'),comments:gv('samp-comments')});closeModal('modal-sample');renderSampDetail(s);notify('Sample saved');gsAfterSaveStyle();}
+function saveTrim(){var s=getStyle(curStyleId);if(!s)return;s.trims.push({type:gv('trim-type'),supplier:gv('trim-supplier'),colour:gv('trim-colour'),size:gv('trim-size'),status:gv('trim-status'),lead:gv('trim-lead')});closeModal('modal-trim');renderTrimDetail(s);notify('Trim added');gsAfterSaveStyle();}
+function saveWash(){var s=getStyle(curStyleId);if(!s)return;s.washes.push({name:gv('wash-name'),code:gv('wash-code'),type:gv('wash-type'),shade:gv('wash-shade'),laundry:gv('wash-laundry'),status:gv('wash-status'),notes:gv('wash-notes')});closeModal('modal-wash');renderWashDetail(s);notify('Wash added');gsAfterSaveStyle();}
+function saveMilestone(){var s=getStyle(curStyleId);if(!s)return;s.milestones.push({stage:gv('ms-stage'),date:gv('ms-date'),status:gv('ms-status'),owner:gv('ms-owner'),notes:gv('ms-notes')});var done=s.milestones.filter(function(m){return m.status==='done';}).length;if(s.milestones.length)s.progress=Math.round((done/s.milestones.length)*100);gid('d-prog').style.width=s.progress+'%';html('d-prog-pct',s.progress+'%');closeModal('modal-milestone');renderCPDetail(s);notify('Milestone added');gsAfterSaveStyle();}
+
+// ── ENQUIRY MODAL ─────────────────────────────────────────────────────────────
+function prepEnqModal(){
+  ['eq-subject','eq-detail','eq-assigned','eq-response'].forEach(function(id){sv(id,'');});
+  sv('eq-date',today());sv('eq-priority','medium');
+  var sel=gid('eq-cust');if(sel){sel.innerHTML='<option value="">Select customer…</option>'+customers.map(function(c){return '<option value="'+c.id+'">'+c.name+'</option>';}).join('');}
+  var bsel=gid('eq-buyer');if(bsel)bsel.innerHTML='<option value="">Select buyer…</option>';
+  var ssel=gid('eq-style');if(ssel)ssel.innerHTML='<option value="">Not style-specific</option>'+styles.map(function(s){return '<option value="'+s.id+'">'+s.no+' — '+s.name+'</option>';}).join('');
+}
+function eqPopulateBuyer(){var cid=parseInt(gv('eq-cust'));var c=getCust(cid);var sel=gid('eq-buyer');if(!sel)return;sel.innerHTML='<option value="">Select buyer…</option>';if(c&&c.buyers)c.buyers.forEach(function(b){var o=document.createElement('option');o.value=b.name;o.textContent=b.name+' — '+b.role;sel.appendChild(o);});}
+function saveEnq(){
+  var subject=gv('eq-subject');if(!subject){notify('Subject required');return;}
+  var n=enquiries.length+1;
+  enquiries.unshift({id:Date.now(),ref:'ENQ-'+n.toString().padStart(3,'0'),subject:subject,type:gv('eq-type'),custId:parseInt(gv('eq-cust'))||null,buyer:gv('eq-buyer'),styleId:parseInt(gv('eq-style'))||null,priority:gv('eq-priority'),date:gv('eq-date'),channel:gv('eq-channel'),status:'new',detail:gv('eq-detail'),assigned:gv('eq-assigned'),response:gv('eq-response'),followups:[]});
+  closeModal('modal-enq');renderEnquiries();updateBadges();notify('Enquiry saved: '+subject);
+  gsAfterSaveEnquiry();
+}
+
+// ── NEW ENQUIRY PAGE ──────────────────────────────────────────────────────────
+function prepNeq(){
+  sv('neq-date',today());sv('neq-priority','medium');
+  var csel=gid('neq-customer');if(csel){csel.innerHTML='<option value="">Select customer…</option>'+customers.map(function(c){return '<option value="'+c.id+'">'+c.name+'</option>';}).join('');}
+  var bsel=gid('neq-buyer');if(bsel)bsel.innerHTML='<option value="">Select buyer…</option>';
+  var ssel=gid('neq-style');if(ssel)ssel.innerHTML='<option value="">Not style-specific</option>'+styles.map(function(s){return '<option value="'+s.id+'">'+s.no+' — '+s.name+'</option>';}).join('');
+}
+function neqPopulateBuyer(){var cid=parseInt(gv('neq-customer'));var c=getCust(cid);var sel=gid('neq-buyer');if(!sel)return;sel.innerHTML='<option value="">Select buyer…</option>';if(c&&c.buyers)c.buyers.forEach(function(b){var o=document.createElement('option');o.value=b.name;o.textContent=b.name+' — '+b.role;sel.appendChild(o);});}
+function saveNeq(){
+  var subject=gv('neq-subject');if(!subject){notify('Subject required');return;}
+  var n=enquiries.length+1;
+  enquiries.unshift({id:Date.now(),ref:'ENQ-'+n.toString().padStart(3,'0'),subject:subject,type:gv('neq-type'),custId:parseInt(gv('neq-customer'))||null,buyer:gv('neq-buyer'),styleId:parseInt(gv('neq-style'))||null,priority:gv('neq-priority'),date:gv('neq-date'),channel:gv('neq-channel'),status:'new',detail:gv('neq-detail'),assigned:gv('neq-assigned'),response:gv('neq-response'),followups:[]});
+  ['neq-subject','neq-detail','neq-assigned','neq-response'].forEach(function(id){sv(id,'');});
+  updateBadges();notify('Enquiry saved ✓');nav('enquiries');
+  gsAfterSaveEnquiry();
+}
+
+// ── TECH PACK ─────────────────────────────────────────────────────────────────
+var tpData=null;
+var TP_MSGS=['Reading PDF…','Identifying style details…','Extracting fabric specs…','Reading measurements…','Detecting wash specs…','Analysing trims…','Extracting critical path…','Finalising…'];
+function tpReset(){tpData=null;show('tp-upload-area');hide('tp-processing');hide('tp-results');var el=gid('tp-file-inp');if(el)el.value='';}
+function onTpDrop(e){e.preventDefault();gid('tp-drop').classList.remove('over');var f=e.dataTransfer.files[0];if(f&&f.type==='application/pdf')tpProcess(f);else notify('Please drop a PDF file');}
+function onTpUpload(e){var f=e.target.files[0];if(f)tpProcess(f);}
+function tpProcess(file){
+  hide('tp-upload-area');show('tp-processing');hide('tp-results');
+  var mi=0;var ms=gid('tp-status');var mint=setInterval(function(){if(ms&&mi<TP_MSGS.length){ms.textContent=TP_MSGS[mi];mi++;}},1400);
+  var r=new FileReader();
+  r.onload=function(e){
+    var b64=e.target.result.split(',')[1];
+    var prompt='You are a garment tech pack reader for a South African denim manufacturer. Extract ALL information from this PDF tech pack and return ONLY a valid JSON object (no markdown, no backticks, no explanation) with this exact structure:\n{"styleNo":"","styleName":"","customer":"","season":"","category":"","targetPrice":"","moq":"","designer":"","description":"","construction":[["key","value"]],"fabric":[["key","value"]],"measurements":[["key","value"]],"trims":[{"type":"","supplier":"","colour":"","size":"","status":"pending"}],"washes":[{"name":"","code":"","type":"","shade":"","laundry":"","status":"pending","notes":""}],"milestones":[{"stage":"","date":"YYYY-MM-DD","status":"upcoming","owner":"","notes":""}],"confidence":{"styleNo":"high","styleName":"high","measurements":"medium"},"notes":""}\nFor missing fields use empty string or array. Dates in YYYY-MM-DD format.';
+    fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:2000,messages:[{role:'user',content:[{type:'document',source:{type:'base64',media_type:'application/pdf',data:b64}},{type:'text',text:prompt}]}]})})
+    .then(function(r){return r.json();})
+    .then(function(data){clearInterval(mint);var txt=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');try{var d=JSON.parse(txt.replace(/```json|```/g,'').trim());tpData=d;tpShowResults(d,file.name);}catch(err){tpError('Could not parse response. Please try again.');} })
+    .catch(function(err){clearInterval(mint);tpError('Connection error: '+err.message);});
+  };
+  r.readAsDataURL(file);
+}
+function tpError(msg){hide('tp-processing');show('tp-results');html('tp-results','<div style="background:#fff0f0;border:1px solid #fca5a5;border-radius:10px;padding:24px;text-align:center;"><div style="font-size:32px;margin-bottom:11px;">⚠️</div><div style="font-weight:700;color:var(--danger);margin-bottom:7px;">Extraction failed</div><div style="font-size:13px;color:var(--g600);">'+msg+'</div><button class="btn btn-outline" style="margin-top:14px;" onclick="tpReset()">Try Again</button></div>');}
+function confBadge(d,k){var c=d.confidence&&d.confidence[k];if(!c)return '';var cls={high:'conf-h',medium:'conf-m',low:'conf-l'}[c]||'';return '<span class="conf '+cls+'">'+c+'</span>';}
+function tpShowResults(d,fname){
+  hide('tp-processing');show('tp-results');
+  var specRows=function(arr){if(!arr||!arr.length)return '<div style="color:var(--g400);font-size:12px;">None extracted</div>';return arr.map(function(r){return '<div class="tp-spec-row"><span class="tp-spec-key">'+r[0]+'</span><input class="tp-field-input" value="'+r[1]+'"></div>';}).join('');};
+  var trRows=(d.trims||[]).map(function(t){return '<div style="background:var(--off);border-radius:7px;padding:11px;margin-bottom:7px;display:flex;gap:10px;align-items:center;"><span>'+(ICONS[t.type]||'📦')+'</span><span style="font-weight:600;font-size:13px;">'+t.type+'</span><span style="font-size:12px;color:var(--g400);">'+t.colour+' · '+t.size+' · '+t.supplier+'</span></div>';}).join('')||'<div style="color:var(--g400);font-size:12px;">None extracted</div>';
+  var wRows=(d.washes||[]).map(function(w){return '<div style="background:var(--off);border-radius:7px;padding:11px;margin-bottom:7px;"><div style="font-weight:600;font-size:13px;">'+w.name+'</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">'+w.code+' · '+w.type+' · '+w.shade+'</div>'+(w.notes?'<div style="font-size:12px;color:var(--g600);margin-top:3px;">'+w.notes+'</div>':'')+'</div>';}).join('')||'<div style="color:var(--g400);font-size:12px;">None extracted</div>';
+  var msRows=(d.milestones||[]).map(function(m){return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--g100);font-size:12px;"><div style="width:7px;height:7px;border-radius:50%;background:var(--lime);flex-shrink:0;"></div><div style="flex:1;font-weight:600;color:var(--denim);">'+m.stage+'</div><div style="color:var(--g400);">'+fmtDate(m.date)+'</div><div style="color:var(--g400);">'+m.owner+'</div></div>';}).join('')||'<div style="color:var(--g400);font-size:12px;">None extracted</div>';
+  html('tp-results','<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;"><div><div style="font-size:12px;color:var(--g400);">📄 '+fname+'</div><div style="font-family:\'Space Grotesk\',sans-serif;font-size:17px;font-weight:700;color:var(--denim);margin-top:3px;">Extraction Complete</div></div><div style="display:flex;gap:9px;"><button class="btn btn-outline" onclick="tpReset()">Upload Another</button><button class="btn btn-primary" onclick="tpCreateStyle()">✓ Create Style →</button></div></div>'+
+  '<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Style Overview</div></div><div class="tp-result-body"><div class="tp-field-grid"><div class="tp-field"><div class="tp-field-lbl">Style No '+confBadge(d,"styleNo")+'</div><input class="tp-field-input" id="tp-out-no" value="'+(d.styleNo||'')+'"></div><div class="tp-field"><div class="tp-field-lbl">Style Name '+confBadge(d,"styleName")+'</div><input class="tp-field-input" id="tp-out-name" value="'+(d.styleName||'')+'"></div><div class="tp-field"><div class="tp-field-lbl">Customer</div><input class="tp-field-input" id="tp-out-cust" value="'+(d.customer||'')+'"></div><div class="tp-field"><div class="tp-field-lbl">Season</div><input class="tp-field-input" id="tp-out-season" value="'+(d.season||'')+'"></div><div class="tp-field"><div class="tp-field-lbl">Category</div><input class="tp-field-input" id="tp-out-cat" value="'+(d.category||'')+'"></div><div class="tp-field"><div class="tp-field-lbl">Target Price</div><input class="tp-field-input" id="tp-out-price" value="'+(d.targetPrice||'')+'"></div><div class="tp-field"><div class="tp-field-lbl">MOQ</div><input class="tp-field-input" id="tp-out-moq" value="'+(d.moq||'')+'"></div><div class="tp-field"><div class="tp-field-lbl">Designer</div><input class="tp-field-input" id="tp-out-designer" value="'+(d.designer||'')+'"></div></div></div></div>'+
+  '<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Construction '+confBadge(d,"construction")+'</div></div><div class="tp-result-body">'+specRows(d.construction)+'</div></div>'+
+  '<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Fabric &amp; Materials '+confBadge(d,"fabric")+'</div></div><div class="tp-result-body">'+specRows(d.fabric)+'</div></div>'+
+  '<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Measurements '+confBadge(d,"measurements")+'</div></div><div class="tp-result-body">'+specRows(d.measurements)+'</div></div>'+
+  '<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Trims</div></div><div class="tp-result-body">'+trRows+'</div></div>'+
+  '<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Wash Specifications</div></div><div class="tp-result-body">'+wRows+'</div></div>'+
+  '<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Critical Path / Dates</div></div><div class="tp-result-body">'+msRows+'</div></div>'+
+  (d.notes?'<div class="tp-result"><div class="tp-result-hdr"><div class="tp-result-title">Additional Notes</div></div><div class="tp-result-body"><div style="font-size:13px;color:var(--g800);line-height:1.6;">'+d.notes+'</div></div></div>':'')+
+  '<div style="margin-top:18px;padding:18px;background:rgba(164,202,57,.08);border-radius:10px;border:1px solid rgba(164,202,57,.3);"><div style="font-weight:700;color:var(--denim);margin-bottom:5px;">Review &amp; Create Style</div><div style="font-size:13px;color:var(--g600);margin-bottom:12px;">Edit any fields above, then click to create a pre-filled style record.</div><div style="display:flex;gap:9px;"><button class="btn btn-primary" onclick="tpCreateStyle()">✓ Create Style →</button><button class="btn btn-outline" onclick="tpReset()">Upload Another</button></div></div>');
+}
+function tpCreateStyle(){
+  if(!tpData)return;var d=tpData;
+  var no=(gid('tp-out-no')?gid('tp-out-no').value:'')||d.styleNo||'TP-NEW';
+  var name=(gid('tp-out-name')?gid('tp-out-name').value:'')||d.styleName||'Untitled Style';
+  var custName=(gid('tp-out-cust')?gid('tp-out-cust').value:'')||d.customer||'';
+  var c=customers.find(function(x){return x.name.toLowerCase()===custName.toLowerCase();});
+  var price=(gid('tp-out-price')?gid('tp-out-price').value:'')||d.targetPrice||'';
+  var s={id:Date.now(),no:no,name:name,custId:c?c.id:null,buyer:'',season:(gid('tp-out-season')?gid('tp-out-season').value:'')||d.season||'',cat:(gid('tp-out-cat')?gid('tp-out-cat').value:'')||d.category||'Girls Denim',status:'active',price:price.indexOf('R')===0?price:'R'+price,moq:(gid('tp-out-moq')?gid('tp-out-moq').value:'')||d.moq||'',designer:(gid('tp-out-designer')?gid('tp-out-designer').value:'')||d.designer||'—',img:null,progress:5,
+    specs:{construction:(d.construction&&d.construction.length)?d.construction:clone(DS.construction),fabric:(d.fabric&&d.fabric.length)?d.fabric:clone(DS.fabric),measurements:(d.measurements&&d.measurements.length)?d.measurements:clone(DS.measurements)},
+    milestones:d.milestones||[],samples:[],trims:d.trims||[],washes:d.washes||[],gal3d:[],galMain:[],notes3d:'',notesGen:'Created from tech pack. '+(d.notes||'')};
+  styles.unshift(s);tpData=null;updateBadges();notify('Style created: '+no);openDetail(s.id);
+}
+
+// ── PHOTO ANALYSIS ────────────────────────────────────────────────────────────
+var paData=null,paImgB64=null,paImgMime=null;
+var PA_MSGS=['Identifying garment type and silhouette…','Analysing fit, cut and construction…','Estimating fabric composition and weight…','Detecting wash process and finish…','Identifying trims and hardware…','Matching size specifications…','Calculating cost estimates…','Finalising analysis…'];
+function paReset(){paData=null;paImgB64=null;paImgMime=null;show('pa-upload-area');hide('pa-processing');hide('pa-results');var el=gid('pa-file-inp');if(el)el.value='';}
+function paPopulate(){var sel=gid('pa-cust');if(!sel)return;sel.innerHTML='<option value="">Select customer…</option>'+customers.map(function(c){return '<option value="'+c.id+'">'+c.name+'</option>';}).join('');gid('pa-buyer').innerHTML='<option value="">Select buyer…</option>';}
+function paPopulateBuyer(){var cid=parseInt(gv('pa-cust'));var c=getCust(cid);var sel=gid('pa-buyer');sel.innerHTML='<option value="">Select buyer…</option>';if(c&&c.buyers)c.buyers.forEach(function(b){var o=document.createElement('option');o.value=b.name;o.textContent=b.name+' — '+b.role;sel.appendChild(o);});}
+function onPaDrop(e){e.preventDefault();gid('pa-drop').classList.remove('over');var f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))paProcess(f);else notify('Please drop an image file');}
+function onPaUpload(e){var f=e.target.files[0];if(f)paProcess(f);}
+function paProcess(file){
+  paImgMime=file.type||'image/jpeg';
+  hide('pa-upload-area');show('pa-processing');hide('pa-results');
+  var mi=0;var ms=gid('pa-status');var mint=setInterval(function(){if(ms&&mi<PA_MSGS.length){ms.textContent=PA_MSGS[mi];mi++;}},1600);
+  var r=new FileReader();
+  r.onload=function(e){
+    paImgB64=e.target.result.split(',')[1];
+    var cid=parseInt(gv('pa-cust'))||null;var c=getCust(cid);
+    var ctx=c?'Customer: '+c.name+' ('+c.type+').':'No specific customer.';
+    var bn=gv('pa-buyer');var sv_=gv('pa-season')||'AW 2026';
+    var paJsonSchema = [
+      '{"garmentType":"","silhouette":"","fit":"","rise":"",',
+      '"category":"Girls Denim|Boys Denim|Womens|Mens|Infants",',
+      '"colour":"","styleNameSuggestion":"","styleNoSuggestion":"",',
+      '"season":"__SEASON__",',
+      '"targetPriceRange":"","estimatedCMT":"","moqSuggestion":"",',
+      '"fabric":{"composition":"","weight":"","weave":"","width":"","stretch":"","finishNotes":""},',
+      '"construction":[{"detail":"","specification":""}],',
+      '"wash":{"washType":"","shade":"Light|Mid|Dark|Black","washName":"","washCode":"",',
+      '"process":["step"],"chemicals":["chemical"],"laundryNotes":"","estimatedCost":""},',
+      '"trims":[{"type":"","description":"","colour":"","size":"","material":"","supplier":"","estimatedCost":""}],',
+      '"enquirySubject":"","enquiryDetail":"","developmentNotes":"","riskFlags":[]}'
+    ].join('').replace('__SEASON__', sv_);
+    var paInstruction = [
+      'You are an expert garment technologist for 7 Trees Clothing, a South African denim manufacturer.',
+      ' Analyse this garment photo. Context: ' + ctx,
+      (bn ? ' Buyer: ' + bn + '.' : ''),
+      ' Season: ' + sv_ + '.',
+      '\n\nReturn ONLY a valid JSON (no markdown, no backticks):\n',
+      paJsonSchema,
+      '\n\nBe very detailed on: fabric (estimate % composition, oz weight, weave from drape/texture), ',
+      'wash.process (realistic SA denim mill steps), ',
+      'wash.chemicals (specific chemicals: pumice, sodium hypochlorite, cellulase enzyme, potassium permanganate etc), ',
+      'trims (every visible trim with material/colour), ',
+      'construction (all visible seams/stitching/pockets). targetPriceRange in South African rand e.g. R120-R145.'
+    ].join('');
+    var prompt = paInstruction;
+    fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:3000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:paImgMime,data:paImgB64}},{type:'text',text:prompt}]}]})})
+    .then(function(r){return r.json();})
+    .then(function(data){clearInterval(mint);var txt=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');try{var d=JSON.parse(txt.replace(/```json|```/g,'').trim());var cat=d.category||'Girls Denim';var builtIn=PA_SPECS[cat];if(builtIn){d.sizeSpec={matched:cid?'matched':'suggested',specName:c?c.name+' — '+cat+' Standard SA Retail':'Suggested: '+cat+' Standard SA Retail',sizes:builtIn.sizes,measurements:builtIn.measurements};}paData=d;paShowResults(d,e.target.result);}catch(err){paError('Could not parse AI response. Try again.');} })
+    .catch(function(err){clearInterval(mint);paError('API error: '+err.message);});
+  };
+  r.readAsDataURL(file);
+}
+function paError(msg){hide('pa-processing');show('pa-results');html('pa-results','<div style="background:#fff0f0;border:1px solid #fca5a5;border-radius:10px;padding:24px;text-align:center;"><div style="font-size:32px;margin-bottom:11px;">⚠️</div><div style="font-weight:700;color:var(--danger);">Analysis failed</div><div style="font-size:13px;color:var(--g600);margin-top:6px;">'+msg+'</div><button class="btn btn-outline" style="margin-top:14px;" onclick="paReset()">Try Again</button></div>');}
+function paShowResults(d,imgSrc){
+  hide('pa-processing');show('pa-results');
+  var WCS={'Light':'#c8d8e8','Mid':'#7a98b8','Dark':'#2e4a6a','Black':'#141e2a'};
+  var wCol=WCS[d.wash&&d.wash.shade]||'#7a98b8';
+  var conRows=(d.construction||[]).map(function(c){return '<tr><td>'+c.detail+'</td><td>'+c.specification+'</td></tr>';}).join('');
+  var steps=(d.wash&&d.wash.process||[]).map(function(s,i){return '<div style="display:flex;align-items:flex-start;gap:9px;margin-bottom:7px;"><div class="step-num">'+(i+1)+'</div><div style="font-size:13px;color:var(--g800);line-height:1.5;">'+s+'</div></div>';}).join('');
+  var chems=(d.wash&&d.wash.chemicals||[]).map(function(c){return '<span class="chem-tag">'+c+'</span>';}).join('');
+  var trimRows=(d.trims||[]).map(function(t){var ic={Button:'🔘',Rivet:'🔩',Rivets:'🔩',Zip:'🔀',Zipper:'🔀',Label:'🏷️',Patch:'📄',Bartack:'🧵',Thread:'🧵',Hangtag:'🎫',Elastic:'📏'};return '<div class="pa-trim-row"><div class="pa-trim-ic">'+(ic[t.type]||'📦')+'</div><div style="flex:1;"><div style="font-weight:600;font-size:13px;color:var(--denim);">'+t.type+' — '+t.description+'</div><div style="font-size:11px;color:var(--g400);margin-top:2px;">'+t.colour+' · '+t.size+' · '+t.material+'</div></div><div style="text-align:right;"><div style="font-size:11px;color:var(--g600);">'+t.supplier+'</div><div style="font-size:11px;font-weight:600;color:var(--lime-dark);">'+t.estimatedCost+'</div></div></div>';}).join('');
+  var ss=d.sizeSpec||{};var sizeTh=(ss.sizes||[]).map(function(s){return '<th>'+s+'</th>';}).join('');
+  var sizeRows=Object.keys(ss.measurements||{}).map(function(k){var vals=ss.measurements[k];return '<tr><td>'+k+'</td>'+vals.map(function(v){return '<td>'+v+'</td>';}).join('')+'</tr>';}).join('');
+  var risks=(d.riskFlags||[]).length?d.riskFlags.map(function(r){return '<div style="display:flex;gap:7px;margin-bottom:5px;"><span>⚠️</span><span style="font-size:12px;color:#92400e;">'+r+'</span></div>';}).join(''):'<div style="font-size:12px;color:var(--g400);">No major risk flags identified.</div>';
+  html('pa-results',
+    '<div style="display:flex;gap:18px;margin-bottom:18px;flex-wrap:wrap;"><img src="'+imgSrc+'" style="width:190px;height:210px;object-fit:cover;border-radius:11px;border:1px solid var(--g200);">'
+    +'<div style="flex:1;"><div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--lime-dark);text-transform:uppercase;">AI Garment Analysis</div><div style="font-family:\'Space Grotesk\',sans-serif;font-size:22px;font-weight:700;color:var(--denim);margin:3px 0 5px;">'+d.styleNameSuggestion+'</div><div style="font-size:13px;color:var(--g600);margin-bottom:10px;">'+d.garmentType+' · '+d.silhouette+' · '+d.fit+'</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="sbadge sb-active">'+d.category+'</span><span style="background:var(--denim);color:#fff;padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">'+d.season+'</span><span style="background:rgba(106,61,42,.12);color:var(--brown);padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;">'+d.colour+'</span></div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px;"><div class="pa-di"><div class="pa-di-lbl">Suggested Style No.</div><input class="tp-field-input" id="pa-out-no" value="'+(d.styleNoSuggestion||'')+'"></div><div class="pa-di"><div class="pa-di-lbl">Target Price</div><input class="tp-field-input" id="pa-out-price" value="'+(d.targetPriceRange||'')+'"></div><div class="pa-di"><div class="pa-di-lbl">MOQ Suggestion</div><input class="tp-field-input" id="pa-out-moq" value="'+(d.moqSuggestion||'')+'"></div></div></div></div>'
+    +'<div class="pa-sec"><div class="pa-sec-hdr"><div class="pa-sec-title">🧵 Fabric Analysis</div><div class="pa-sec-badge">AI Estimated</div></div><div class="pa-sec-body"><div class="pa-detail-grid"><div class="pa-di"><div class="pa-di-lbl">Composition</div><div class="pa-di-val">'+(d.fabric&&d.fabric.composition||'—')+'</div></div><div class="pa-di"><div class="pa-di-lbl">Weight</div><div class="pa-di-val">'+(d.fabric&&d.fabric.weight||'—')+'</div></div><div class="pa-di"><div class="pa-di-lbl">Weave</div><div class="pa-di-val">'+(d.fabric&&d.fabric.weave||'—')+'</div></div><div class="pa-di"><div class="pa-di-lbl">Width</div><div class="pa-di-val">'+(d.fabric&&d.fabric.width||'—')+'</div></div><div class="pa-di"><div class="pa-di-lbl">Stretch</div><div class="pa-di-val">'+(d.fabric&&d.fabric.stretch||'—')+'</div></div><div class="pa-di"><div class="pa-di-lbl">Finish</div><div class="pa-di-val" style="font-size:11px;">'+(d.fabric&&d.fabric.finishNotes||'—')+'</div></div></div></div></div>'
+    +'<div class="pa-sec"><div class="pa-sec-hdr"><div class="pa-sec-title">📐 Construction Details</div></div><div class="pa-sec-body"><table class="pa-spec-table"><tbody>'+conRows+'</tbody></table></div></div>'
+    +'<div class="pa-sec"><div class="pa-sec-hdr"><div class="pa-sec-title">💧 Wash Process &amp; Specification</div><div class="pa-sec-badge">'+(d.wash&&d.wash.washType||'')+'</div></div><div class="pa-sec-body"><div class="pa-wash-row"><div class="pa-swatch" style="background:'+wCol+';"></div><div><div style="font-weight:700;font-size:14px;color:var(--denim);">'+(d.wash&&d.wash.washName||'')+'</div><div style="font-size:12px;color:var(--g400);margin-top:2px;">'+(d.wash&&d.wash.washCode||'')+' · '+(d.wash&&d.wash.shade||'')+' shade · Est. '+(d.wash&&d.wash.estimatedCost||'—')+'</div><div style="font-size:12px;color:var(--g600);margin-top:3px;">'+(d.wash&&d.wash.laundryNotes||'')+'</div></div></div><div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--g400);margin:12px 0 9px;">Step-by-Step Laundry Process</div>'+steps+'<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--g400);margin:12px 0 7px;">Chemicals &amp; Agents</div>'+chems+'</div></div>'
+    +'<div class="pa-sec"><div class="pa-sec-hdr"><div class="pa-sec-title">🔩 Trim Identification</div><div class="pa-sec-badge">'+(d.trims&&d.trims.length||0)+' trims</div></div><div class="pa-sec-body">'+trimRows+'</div></div>'
+    +'<div class="pa-sec"><div class="pa-sec-hdr"><div class="pa-sec-title">📏 Size Specification</div><span class="pa-size-match '+(ss.matched==='matched'?'pa-matched':'pa-suggested')+'">'+(ss.matched==='matched'?'✓ Matched':'✦ Suggested')+'</span></div><div class="pa-sec-body"><div style="font-size:12px;font-weight:600;color:var(--denim);margin-bottom:11px;">'+(ss.specName||'')+'</div><div style="overflow-x:auto;"><table class="pa-size-table"><thead><tr><th>Measurement</th>'+sizeTh+'</tr></thead><tbody>'+sizeRows+'</tbody></table></div></div></div>'
+    +'<div class="pa-sec"><div class="pa-sec-hdr"><div class="pa-sec-title">⚠️ Development Risk Flags</div></div><div class="pa-sec-body">'+risks+'</div></div>'
+    +(d.developmentNotes?'<div class="pa-sec"><div class="pa-sec-hdr"><div class="pa-sec-title">📝 Development Notes</div></div><div class="pa-sec-body"><div style="font-size:13px;color:var(--g800);line-height:1.6;">'+d.developmentNotes+'</div></div></div>':'')
+    +'<div class="pa-action-bar"><div style="font-family:\'Space Grotesk\',sans-serif;font-size:14px;font-weight:700;color:var(--denim);margin-bottom:5px;">Create from this analysis</div><div style="font-size:13px;color:var(--g600);margin-bottom:13px;">Creates a style record and linked enquiry, pre-filled with all data above.</div><div style="display:flex;gap:9px;flex-wrap:wrap;"><button class="btn btn-primary" onclick="paCreate()">✓ Create Style + Enquiry →</button><button class="btn btn-outline" onclick="paReset()">📸 Analyse Another</button></div></div>');
+}
+function paCreate(){
+  if(!paData)return;var d=paData;
+  var cid=parseInt(gv('pa-cust'))||null;var c=getCust(cid);var buyer=gv('pa-buyer');var season=gv('pa-season')||'AW 2026';
+  var no=(gid('pa-out-no')?gid('pa-out-no').value:'')||d.styleNoSuggestion||('PA-'+Date.now().toString().slice(-4));
+  var price=(gid('pa-out-price')?gid('pa-out-price').value:'')||d.targetPriceRange||'';
+  var moq=(gid('pa-out-moq')?gid('pa-out-moq').value:'')||d.moqSuggestion||'';
+  var ss=d.sizeSpec||{};
+  var measArr=Object.keys(ss.measurements||{}).map(function(k){return [k,(ss.measurements[k]||[]).join(' / ')];});
+  var newStyle={id:Date.now(),no:no,name:d.styleNameSuggestion||'Analysed Style',custId:cid,buyer:buyer,season:season,cat:d.category||'Girls Denim',status:'active',price:price,moq:moq.toString().replace(/[^0-9]/g,''),designer:'—',img:null,progress:5,
+    specs:{construction:(d.construction||[]).map(function(c){return [c.detail,c.specification];}),fabric:[['Composition',d.fabric&&d.fabric.composition||'—'],['Weight',d.fabric&&d.fabric.weight||'—'],['Weave',d.fabric&&d.fabric.weave||'—'],['Width',d.fabric&&d.fabric.width||'—'],['Stretch',d.fabric&&d.fabric.stretch||'—']],measurements:measArr.length?measArr:clone(DS.measurements)},
+    milestones:[],samples:[],
+    trims:(d.trims||[]).map(function(t){return {type:t.type,supplier:t.supplier||'TBC',colour:t.colour,size:t.size,status:'pending',lead:'21'};}),
+    washes:d.wash?[{name:d.wash.washName,code:d.wash.washCode,type:d.wash.washType,shade:d.wash.shade,laundry:'KZN Laundry',status:'pending',notes:(d.wash.process||[]).join('; ')}]:[],
+    gal3d:[],galMain:[],notes3d:'',notesGen:'Created via Photo Analysis. '+(d.developmentNotes||'')+((d.riskFlags&&d.riskFlags.length)?' Risk flags: '+d.riskFlags.join(', '):'')};
+  if(paImgB64&&paImgMime)newStyle.img='data:'+paImgMime+';base64,'+paImgB64;
+  styles.unshift(newStyle);
+  var en=enquiries.length+1;
+  enquiries.unshift({id:Date.now()+1,ref:'ENQ-'+en.toString().padStart(3,'0'),subject:d.enquirySubject||'Photo analysis — '+d.styleNameSuggestion,type:'Style / Design Query',custId:cid,buyer:buyer,styleId:newStyle.id,priority:'medium',date:today(),channel:'Other',status:'new',detail:d.enquiryDetail||'Garment analysed from photo. Style: '+d.styleNameSuggestion+'. Category: '+d.category+'. Season: '+season+'. Target: '+price+'. Specs auto-populated in style record.',assigned:'Rajan P',response:'',followups:[]});
+  updateBadges();notify('Style '+no+' and enquiry created!');paReset();openDetail(newStyle.id);
+}
+
+// ── COSTING ───────────────────────────────────────────────────────────────────
+var TRIM_COSTS={Button:1.20,Rivets:0.60,Zip:2.80,'Label — Waistband':0.80,'Label — Care':0.30,'Label — Brand':0.90,Patch:1.50,Bartack:0.10,Thread:0.40,Hangtag:0.50,Elastic:0.60,Other:0.50};
+
+function renderCostTab(s){
+  // Pre-fill target from style price
+  var tp=parseFloat((s.price||'0').replace(/[^0-9.]/g,''))||0;
+  if(tp>0)sv('cp-target',tp);
+  // Build trim rows from style trims
+  var rows='';
+  (s.trims||[]).forEach(function(t,i){
+    var est=TRIM_COSTS[t.type]||1.00;
+    rows+='<div class="cost-row"><span class="cost-lbl">'+t.type+' ('+t.colour+')</span><input class="cost-inp" id="ct-item-'+i+'" type="number" step="0.01" value="'+est.toFixed(2)+'" oninput="costRecalc()"></div>';
+  });
+  html('cost-trims-rows',rows);
+  // Load saved notes
+  sv('cost-notes',s.costNotes||'');
+  costRecalc();
+}
+
+function gn(id){return parseFloat(gv(id))||0;}
+
+function costRecalc(){
+  var s=getStyle(curStyleId);if(!s)return;
+
+  // FABRIC
+  var cons=gn('cf-cons');var fPrice=gn('cf-price');var waste=gn('cf-waste');
+  var fabCost=cons*fPrice*(1+waste/100);
+  html('cf-total','R'+fabCost.toFixed(2));
+
+  // CMT
+  var sam=gn('cc-sam');var eff=gn('cc-eff')||65;var rate=gn('cc-rate');var thread=gn('cc-thread');
+  var cmtLabour=(sam/60)*(100/eff)*rate;
+  var cmtTotal=cmtLabour+thread;
+  html('cc-total','R'+cmtTotal.toFixed(2));
+
+  // TRIMS
+  var trimFixed=gn('ct-misc');
+  var trimItems=0;
+  (s.trims||[]).forEach(function(_,i){trimItems+=gn('ct-item-'+i);});
+  var trimTotal=trimFixed+trimItems;
+  html('ct-total','R'+trimTotal.toFixed(2));
+
+  // WASH
+  var washTotal=gn('cw-wash')+gn('cw-chem')+gn('cw-finish')+gn('cw-qc');
+  html('cw-total','R'+washTotal.toFixed(2));
+
+  // OVERHEADS
+  var cog0=fabCost+cmtTotal+trimTotal+washTotal;
+  var bankPct=gn('co-bank');
+  var ovhFixed=gn('co-factory')+gn('co-pack')+gn('co-trans');
+  var ovhBank=cog0*(bankPct/100);
+  var ovhTotal=ovhFixed+ovhBank;
+  html('co-total','R'+ovhTotal.toFixed(2));
+
+  // COG
+  var cog=cog0+ovhTotal;
+  html('cp-cog','R'+cog.toFixed(2));
+
+  // PRICING
+  var marginPct=gn('cp-margin')||25;
+  var sellEx=cog/(1-marginPct/100);
+  var vat=sellEx*0.15;
+  var retailIncl=sellEx+vat;
+  var actualMargin=cog>0?((sellEx-cog)/sellEx*100):0;
+  html('cp-sell-ex','R'+sellEx.toFixed(2));
+  html('cp-vat','R'+vat.toFixed(2));
+  html('cp-retail','R'+retailIncl.toFixed(2));
+
+  // TARGET GAP
+  var target=gn('cp-target');
+  var gapEl=gid('cp-gap');
+  if(target>0){
+    var gap=target-retailIncl;
+    var gapPct=Math.abs(gap/target*100).toFixed(1);
+    if(gap>=0){
+      gapEl.innerHTML='<span style="color:var(--ok);font-weight:700;">▲ R'+gap.toFixed(2)+' under target ('+gapPct+'% headroom)</span>';
+    } else {
+      gapEl.innerHTML='<span style="color:var(--danger);font-weight:700;">▼ R'+Math.abs(gap).toFixed(2)+' over target ('+gapPct+'%)</span>';
+    }
+  } else {
+    gapEl.innerHTML='—';
+  }
+
+  // SUMMARY BAR
+  html('cs-total-cost','R'+cog.toFixed(2));
+  html('cs-margin-pct',actualMargin.toFixed(1)+'%');
+  html('cs-sell-ex','R'+sellEx.toFixed(2));
+  html('cs-retail-incl','R'+retailIncl.toFixed(2));
+  // Target in summary
+  var tpDisp=target>0?'R'+target.toFixed(2):'—';
+  html('cs-target',tpDisp);
+
+  // Section subtotals
+  html('cs-fab-sub','R'+fabCost.toFixed(2));
+  html('cs-cmt-sub','R'+cmtTotal.toFixed(2));
+  html('cs-trim-sub','R'+trimTotal.toFixed(2));
+  html('cs-wash-sub','R'+washTotal.toFixed(2));
+
+  // GAP ALERT BANNER
+  var alertEl=gid('cs-gap-alert');
+  if(alertEl){
+    if(target>0){
+      var diff=target-retailIncl;
+      if(diff<0){
+        alertEl.style.display='block';
+        alertEl.style.background='rgba(224,62,62,.1)';
+        alertEl.style.border='1px solid rgba(224,62,62,.3)';
+        alertEl.style.color='#b91c1c';
+        alertEl.innerHTML='⚠️  Retail price of <strong>R'+retailIncl.toFixed(2)+'</strong> exceeds buyer target of <strong>R'+target.toFixed(2)+'</strong> by <strong>R'+Math.abs(diff).toFixed(2)+'</strong> — review fabric, CMT or margin.';
+      } else {
+        alertEl.style.display='block';
+        alertEl.style.background='rgba(34,197,94,.08)';
+        alertEl.style.border='1px solid rgba(34,197,94,.3)';
+        alertEl.style.color='#15803d';
+        alertEl.innerHTML='✅  Retail price of <strong>R'+retailIncl.toFixed(2)+'</strong> is within buyer target of <strong>R'+target.toFixed(2)+'</strong> — <strong>R'+diff.toFixed(2)+'</strong> headroom.';
+      }
+    } else {
+      alertEl.style.display='none';
+    }
+  }
+
+  // Save values onto style object
+  if(s){s.costing={fabCost,cmtTotal,trimTotal,washTotal,ovhTotal,cog,sellEx,retailIncl,marginPct,target};}
+}
+
+function saveCostNotes(){var s=getStyle(curStyleId);if(s){s.costNotes=gv('cost-notes');notify('Costing notes saved ✓');}}
+
+function costPrint(){
+  // Switch to costing tab visually before print
+  document.querySelectorAll('.tab-pane').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  gid('tab-cost').classList.add('active');
+  var costTab=document.querySelector('.tab[onclick*="cost"]');
+  if(costTab)costTab.classList.add('active');
+  setTimeout(function(){window.print();},150);
+}
+
+// ── JSON SAVE / LOAD ──────────────────────────────────────────────────────────
+function jsonSave(){
+  var data={version:1,saved:new Date().toISOString(),customers:customers,styles:styles,enquiries:enquiries};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  var d=new Date();
+  var stamp=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  a.href=url;a.download='jdp-data-'+stamp+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  notify('✓ Data saved — share jdp-data-'+stamp+'.json via WhatsApp');
+}
+
+function jsonLoad(ev){
+  var file=ev.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var data=JSON.parse(e.target.result);
+      if(!data.customers||!data.styles||!data.enquiries)throw new Error('Invalid file format');
+      var confirmed=confirm(
+        'Load data from: '+file.name+'\n\n'+
+        '• '+data.customers.length+' customers\n'+
+        '• '+data.styles.length+' styles\n'+
+        '• '+data.enquiries.length+' enquiries\n\n'+
+        'Saved: '+(data.saved?new Date(data.saved).toLocaleString():'')+'\n\n'+
+        'This will REPLACE your current session data. Continue?'
+      );
+      if(!confirmed){ev.target.value='';return;}
+      customers=data.customers;
+      styles=data.styles;
+      enquiries=data.enquiries;
+      updateBadges();nav('dashboard');
+      notify('✓ Data loaded — '+styles.length+' styles, '+customers.length+' customers');
+    }catch(err){
+      alert('Could not load file: '+err.message+'\n\nMake sure you are loading a JDP data file.');
+    }
+    ev.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+// ── GOOGLE SHEETS ENGINE ──────────────────────────────────────────────────────
+
+// ── PACK / UNPACK ─────────────────────────────────────────────────────────────
+function packCustomer(c){return[c.id,c.name,c.type||'',c.address||'',c.acct||'',c.email||'',c.phone||'',c.notes||'',JSON.stringify(c.buyers||[])];}
+function unpackCustomer(row){return{id:parseId(row[0]),name:row[1]||'',type:row[2]||'',address:row[3]||'',acct:row[4]||'',email:row[5]||'',phone:row[6]||'',notes:row[7]||'',buyers:safeJson(row[8])||[]};}
+function packStyle(s){return[s.id,s.no,s.name,s.custId||'',s.buyer||'',s.season||'',s.cat||'',s.status||'active',s.price||'',s.moq||'',s.designer||'',s.img?'[img]':'',s.progress||0,JSON.stringify(s.specs||{}),JSON.stringify(s.milestones||[]),JSON.stringify(s.samples||[]),JSON.stringify(s.trims||[]),JSON.stringify(s.washes||[]),JSON.stringify(s.gal3d||[]),JSON.stringify(s.galMain||[]),s.notes3d||'',s.notesGen||'',s.costNotes||'',JSON.stringify(s.costing||{})];}
+function unpackStyle(row){
+  var s={id:parseId(row[0]),no:row[1]||'',name:row[2]||'',custId:parseId(row[3]),buyer:row[4]||'',season:row[5]||'',cat:row[6]||'',status:row[7]||'active',price:row[8]||'',moq:row[9]||'',designer:row[10]||'',img:null,progress:parseInt(row[12])||0,specs:safeJson(row[13])||clone(DS),milestones:safeJson(row[14])||[],samples:safeJson(row[15])||[],trims:safeJson(row[16])||[],washes:safeJson(row[17])||[],gal3d:safeJson(row[18])||[],galMain:safeJson(row[19])||[],notes3d:row[20]||'',notesGen:row[21]||'',costNotes:row[22]||'',costing:safeJson(row[23])||{}};
+  return s;
+}
+function packEnquiry(e){return[e.id,e.ref,e.subject,e.type||'',e.custId||'',e.buyer||'',e.styleId||'',e.priority||'medium',e.date||'',e.channel||'',e.status||'new',e.detail||'',e.assigned||'',e.response||'',JSON.stringify(e.followups||[])];}
+function unpackEnquiry(row){return{id:parseId(row[0]),ref:row[1]||'',subject:row[2]||'',type:row[3]||'',custId:parseId(row[4]),buyer:row[5]||'',styleId:parseId(row[6]),priority:row[7]||'medium',date:row[8]||'',channel:row[9]||'',status:row[10]||'new',detail:row[11]||'',assigned:row[12]||'',response:row[13]||'',followups:safeJson(row[14])||[]};}
+function parseId(v){var n=parseInt(v);return isNaN(n)?null:n;}
+function safeJson(v){try{return v?JSON.parse(v):null;}catch(e){return null;}}
+
+// ── LOG ───────────────────────────────────────────────────────────────────────
+function gsLog(msg,type){
+  var el=gid('gs-log');if(!el)return;
+  var t=new Date().toLocaleTimeString();
+  var col=type==='ok'?'#16a34a':type==='err'?'#dc2626':'#565c70';
+  var icon=type==='ok'?'✓':type==='err'?'✗':'→';
+  el.innerHTML='<span style="color:'+col+';">['+t+'] '+icon+' '+msg+'</span>\n'+el.innerHTML;
+}
+function gsSetStatus(connected,msg){
+  GS.connected=connected;
+  var dot=gid('gs-conn-dot');var lbl=gid('gs-conn-label');var sub=gid('gs-conn-sub');
+  var chip=gid('gs-status-chip');var bdg=gid('bdg-gs');
+  if(dot)dot.style.background=connected?'var(--ok)':'var(--danger)';
+  if(lbl)lbl.textContent=connected?'Connected':'Not connected';
+  if(sub&&msg)sub.textContent=msg;
+  if(chip){chip.style.display='flex';if(connected){chip.style.background='rgba(34,197,94,.1)';chip.style.color='#15803d';chip.style.border='1px solid rgba(34,197,94,.3)';chip.innerHTML='🟢 Sheets connected';}else{chip.style.background='rgba(224,62,62,.08)';chip.style.color='#dc2626';chip.style.border='1px solid rgba(224,62,62,.2)';chip.innerHTML='🔴 Sheets offline';}}
+  if(bdg){bdg.textContent=connected?'ON':'OFF';bdg.style.background=connected?'var(--ok)':'var(--g400)';}
+}
+function gsShowSyncing(on){
+  GS.syncing=on;
+  var chip=gid('gs-status-chip');
+  if(chip&&on){chip.style.display='flex';chip.style.background='rgba(245,158,11,.1)';chip.style.color='#b45309';chip.style.border='1px solid rgba(245,158,11,.3)';chip.innerHTML='⏳ Syncing…';}
+  else if(!on&&GS.connected)gsSetStatus(true,'Last sync: '+new Date().toLocaleTimeString());
+}
+
+// ── CONFIG ────────────────────────────────────────────────────────────────────
+function gsSaveConfig(){
+  var sid=gv('gs-inp-sheetid').trim();var key=gv('gs-inp-apikey').trim();
+  if(!sid||!key){notify('Please enter both Sheet ID and API Key');return;}
+  GS.sheetId=sid;GS.apiKey=key;
+  localStorage.setItem('jdp_gs_sheetid',sid);localStorage.setItem('jdp_gs_apikey',key);
+  notify('Config saved — testing connection…');
+  gsLog('Config saved. Testing connection…');
+  gsSyncAll(true);
+}
+function gsDisconnect(){
+  GS.apiKey='';GS.sheetId='';GS.connected=false;
+  localStorage.removeItem('jdp_gs_apikey');localStorage.removeItem('jdp_gs_sheetid');
+  gsSetStatus(false,'Disconnected.');sv('gs-inp-sheetid','');sv('gs-inp-apikey','');
+  notify('Disconnected from Google Sheets');gsLog('Disconnected.','err');
+}
+
+// ── BASE API CALL ─────────────────────────────────────────────────────────────
+function gsUrl(range){return 'https://sheets.googleapis.com/v4/spreadsheets/'+GS.sheetId+'/values/'+encodeURIComponent(range)+'?key='+GS.apiKey;}
+function gsWriteUrl(){return 'https://sheets.googleapis.com/v4/spreadsheets/'+GS.sheetId+'/values:batchUpdate?key='+GS.apiKey;}
+
+function gsRead(range){
+  return fetch(gsUrl(range)).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});
+}
+function gsWrite(data){
+  return fetch(gsWriteUrl(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({valueInputOption:'RAW',data:data})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});
+}
+function gsClear(range){
+  return fetch('https://sheets.googleapis.com/v4/spreadsheets/'+GS.sheetId+'/values/'+encodeURIComponent(range)+':clear?key='+GS.apiKey,{method:'POST'}).then(function(r){return r.json();});
+}
+
+// ── INIT HEADERS ──────────────────────────────────────────────────────────────
+function gsInitHeaders(){
+  if(!GS.sheetId||!GS.apiKey){notify('Please save connection settings first');return;}
+  gsLog('Writing column headers to all sheets…');
+  var data=[
+    {range:GS_SHEETS.customers+'!A1',values:[GS_COLS.customers]},
+    {range:GS_SHEETS.styles+'!A1',values:[GS_COLS.styles]},
+    {range:GS_SHEETS.enquiries+'!A1',values:[GS_COLS.enquiries]}
+  ];
+  gsWrite(data).then(function(){gsLog('Headers written successfully ✓','ok');notify('Sheet headers initialised ✓');}).catch(function(e){gsLog('Header write failed: '+e.message,'err');notify('Error: '+e.message);});
+}
+
+// ── SYNC ALL (PULL from Sheets → local) ───────────────────────────────────────
+function gsSyncAll(showNotify){
+  if(!GS.sheetId||!GS.apiKey){if(showNotify)notify('Not configured — go to Google Sheets Setup');return;}
+  gsShowSyncing(true);gsLog('Pulling data from Google Sheets…');
+  var promises=[
+    gsRead(GS_SHEETS.customers+'!A2:Z').catch(function(){return {values:[]};}),
+    gsRead(GS_SHEETS.styles+'!A2:Z').catch(function(){return {values:[]};}),
+    gsRead(GS_SHEETS.enquiries+'!A2:Z').catch(function(){return {values:[]};})
+  ];
+  Promise.all(promises).then(function(results){
+    var cRows=results[0].values||[];
+    var sRows=results[1].values||[];
+    var eRows=results[2].values||[];
+    if(cRows.length+sRows.length+eRows.length===0&&customers.length===0&&styles.length===0){
+      // Sheet is empty and we have no local data — sheet probably just created
+      gsSetStatus(true,'Connected — sheet is empty. Push local data or start adding records.');
+      gsLog('Connected. Sheet appears empty.','ok');
+      if(showNotify)notify('Connected! Sheet is empty — add data or push local data.');
+      gsShowSyncing(false);return;
+    }
+    if(cRows.length)customers=cRows.filter(function(r){return r[0];}).map(unpackCustomer);
+    if(sRows.length)styles=sRows.filter(function(r){return r[0];}).map(unpackStyle);
+    if(eRows.length)enquiries=eRows.filter(function(r){return r[0];}).map(unpackEnquiry);
+    gsSetStatus(true,'Last synced: '+new Date().toLocaleTimeString()+' · '+customers.length+' customers, '+styles.length+' styles, '+enquiries.length+' enquiries');
+    gsLog('Pulled: '+customers.length+' customers, '+styles.length+' styles, '+enquiries.length+' enquiries','ok');
+    updateBadges();
+    var cur=document.querySelector('.view.active');
+    if(cur)nav(cur.id.replace('view-',''));
+    else nav('dashboard');
+    gsShowSyncing(false);
+    if(showNotify)notify('Synced from Google Sheets ✓');
+  }).catch(function(e){
+    gsShowSyncing(false);gsSetStatus(false,'Connection failed: '+e.message);
+    gsLog('Sync failed: '+e.message,'err');
+    if(showNotify)notify('Sync failed: '+e.message);
+  });
+}
+
+// ── PUSH SINGLE COLLECTION ────────────────────────────────────────────────────
+function gsPushCollection(name,rows,packFn){
+  if(!GS.connected&&!(GS.sheetId&&GS.apiKey))return Promise.resolve();
+  var sheetName=GS_SHEETS[name];
+  return gsClear(sheetName+'!A2:Z').then(function(){
+    if(!rows.length)return;
+    var values=rows.map(packFn);
+    return gsWrite([{range:sheetName+'!A2',values:values}]);
+  }).then(function(){gsLog('Pushed '+rows.length+' '+name,'ok');})
+  .catch(function(e){gsLog('Push '+name+' failed: '+e.message,'err');});
+}
+
+// ── PUSH ALL (local → Sheets) ─────────────────────────────────────────────────
+function gsPushAll(){
+  if(!GS.sheetId||!GS.apiKey){notify('Not configured');return;}
+  GS.connected=true;// treat as connected for push
+  gsShowSyncing(true);gsLog('Pushing all data to Google Sheets…');
+  Promise.all([
+    gsPushCollection('customers',customers,packCustomer),
+    gsPushCollection('styles',styles,packStyle),
+    gsPushCollection('enquiries',enquiries,packEnquiry)
+  ]).then(function(){
+    gsShowSyncing(false);gsSetStatus(true,'All data pushed at '+new Date().toLocaleTimeString());
+    notify('All data pushed to Google Sheets ✓');
+  }).catch(function(e){gsShowSyncing(false);gsLog('Push failed: '+e.message,'err');notify('Push failed: '+e.message);});
+}
+
+// ── WRITE SINGLE ROW (upsert) ─────────────────────────────────────────────────
+function gsUpsertRow(collectionName,id,packFn,collection){
+  if(!GS.connected||(!(GS.sheetId&&GS.apiKey)))return;
+  var obj=collection.find(function(x){return x.id===id;});
+  if(!obj)return;
+  // Always push whole collection (simpler than row-level upsert with API key auth)
+  gsPushCollection(collectionName,collection,packFn).catch(function(e){gsLog('Auto-save failed: '+e.message,'err');});
+}
+
+// ── AUTO-SAVE WRAPPERS ────────────────────────────────────────────────────────
+// Called after each local save to push to Sheets
+function gsAfterSaveCustomer(){gsUpsertRow('customers',customers[0]&&customers[0].id,packCustomer,customers);}
+function gsAfterSaveStyle(){gsPushCollection('styles',styles,packStyle);}
+function gsAfterSaveEnquiry(){gsPushCollection('enquiries',enquiries,packEnquiry);}
+
+// ── AUTO-SYNC on LOAD settings restore ───────────────────────────────────────
+function gsRestoreAndConnect(){
+  var sid=localStorage.getItem('jdp_gs_sheetid')||'';
+  var key=localStorage.getItem('jdp_gs_apikey')||'';
+  if(sid){var el=gid('gs-inp-sheetid');if(el)el.value=sid;}
+  if(key){var el2=gid('gs-inp-apikey');if(el2)el2.value=key;}
+  if(sid&&key){GS.sheetId=sid;GS.apiKey=key;gsLog('Credentials restored. Connecting…');gsSyncAll(false);}
+  else{gsSetStatus(false,'Not configured — click Google Sheets Setup in the sidebar.');}
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+loadDemo();updateBadges();nav('dashboard');
+setTimeout(gsRestoreAndConnect, 500);
+</script>
+</body>
+</html>
